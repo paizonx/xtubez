@@ -501,44 +501,70 @@
 
             grid.innerHTML = '';
 
+            // Gunakan canvas untuk menangkap 1 frame gambar statis (thumbnail) saja
+            // atau gunakan poster statis ringan tanpa autoplay/hover video
             const observer = new IntersectionObserver((entries, obs) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
-                        const vid = entry.target;
-                        if (vid.dataset.src && !vid.src) {
-                            vid.preload = 'metadata';
-                            vid.src = vid.dataset.src;
-                            vid.load();
+                        const cardEl = entry.target;
+                        const imgEl = cardEl.querySelector('img.thumb-img');
+                        const skel = cardEl.querySelector('.skeleton');
+                        const rawId = cardEl.dataset.rawId;
+
+                        if (imgEl && !imgEl.src) {
+                            const resolved = resolveVideoSources(rawId);
+                            const baseVideoUrl = resolved.urls[0];
+                            // Coba ambil gambar thumbnail langsung (beberapa CDN menyediakan .jpg)
+                            const jpgUrl = baseVideoUrl.replace(/\.mp4(\?.*)?$/i, '.jpg');
+
+                            imgEl.src = jpgUrl;
+                            imgEl.onload = () => {
+                                imgEl.classList.remove('opacity-0');
+                                if (skel) skel.style.display = 'none';
+                            };
+                            imgEl.onerror = () => {
+                                // Fallback: ambil 1 frame gambar saja lewat video tersembunyi (tanpa play)
+                                captureStaticFrame(resolved.urls, 0, (dataUrl) => {
+                                    if (dataUrl) {
+                                        imgEl.src = dataUrl;
+                                        imgEl.classList.remove('opacity-0');
+                                        if (skel) skel.style.display = 'none';
+                                    } else {
+                                        // Jika CDN memblokir CORS canvas, tampilkan ikon play rapi saja
+                                        if (skel) skel.classList.add('opacity-100');
+                                    }
+                                });
+                            };
                         }
-                        obs.unobserve(vid);
+                        obs.unobserve(cardEl);
                     }
                 });
-            }, { rootMargin: '50px' });
-
-            const isTouchDevice = window.matchMedia('(hover: none)').matches;
+            }, { rootMargin: '100px' });
 
             pageItems.forEach((rawId, idx) => {
-                const resolved = resolveVideoSources(rawId);
-                // Gunakan #t=0.001 agar browser hanya mengambil frame awal paling ringan
-                const previewUrl = resolved.urls[0] + '#t=0.001';
-
                 const card = document.createElement('div');
+                card.dataset.rawId = rawId;
                 card.className = 'video-card relative bg-netflix-card rounded-xl overflow-hidden cursor-pointer border border-white/5 aspect-[9/16] group';
                 card.innerHTML = `
-                    <div class="absolute inset-0 bg-zinc-900 flex items-center justify-center skeleton">
-                        <i data-lucide="film" class="w-8 h-8 text-zinc-700"></i>
+                    <div class="absolute inset-0 bg-zinc-900 flex flex-col items-center justify-center gap-2 skeleton">
+                        <div class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center">
+                            <i data-lucide="play" class="w-5 h-5 text-netflix-red fill-netflix-red ml-0.5"></i>
+                        </div>
+                        <span class="text-[10px] font-semibold tracking-wider text-zinc-500 uppercase">Tap to Play</span>
                     </div>
-                    <video
-                        data-src="${previewUrl}"
-                        class="w-full h-full object-cover opacity-0 transition-opacity duration-300 relative z-10"
-                        muted playsinline loop preload="none" disablePictureInPicture referrerpolicy="no-referrer">
-                    </video>
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20 z-20"></div>
+                    <img
+                        alt="Clip #${start + idx + 1}"
+                        loading="lazy"
+                        decoding="async"
+                        referrerpolicy="no-referrer"
+                        class="thumb-img w-full h-full object-cover opacity-0 transition-opacity duration-300 relative z-10"
+                    />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/20 z-20"></div>
                     <span class="absolute top-2.5 left-2.5 z-30 px-2 py-0.5 rounded bg-netflix-red/90 backdrop-blur-sm text-[10px] font-bold tracking-wide text-white">
                         18+ HD
                     </span>
-                    <div class="absolute inset-0 flex items-center justify-center z-30 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                        <div class="w-12 h-12 rounded-full bg-netflix-red/90 flex items-center justify-center shadow-lg">
+                    <div class="absolute inset-0 flex items-center justify-center z-30 opacity-80 group-hover:opacity-100 transition-opacity duration-300">
+                        <div class="w-12 h-12 rounded-full bg-black/50 group-hover:bg-netflix-red/90 border border-white/20 flex items-center justify-center shadow-lg transition-colors">
                             <i data-lucide="play" class="w-5 h-5 text-white fill-white ml-0.5"></i>
                         </div>
                     </div>
@@ -548,40 +574,58 @@
                     </div>
                 `;
 
-                const vidEl = card.querySelector('video');
-                const skel = card.querySelector('.skeleton');
-                observer.observe(vidEl);
-
-                vidEl.addEventListener('loadeddata', () => {
-                    vidEl.classList.remove('opacity-0');
-                    if (skel) skel.style.display = 'none';
-                });
-
-                // Fallback jika video utama lambat/gagal dimuat sebagai preview
-                let previewFallbackIdx = 0;
-                vidEl.addEventListener('error', () => {
-                    if (previewFallbackIdx < resolved.urls.length - 1) {
-                        previewFallbackIdx++;
-                        vidEl.src = resolved.urls[previewFallbackIdx] + '#t=0.001';
-                        vidEl.load();
-                    }
-                });
-
-                // Hanya jalankan preview bergerak saat hover di desktop (agar mobile tidak berat)
-                if (!isTouchDevice) {
-                    card.addEventListener('mouseenter', () => {
-                        vidEl.play().catch(() => {});
-                    });
-                    card.addEventListener('mouseleave', () => {
-                        vidEl.pause();
-                    });
-                }
                 card.addEventListener('click', () => openPlayer(rawId));
-
+                observer.observe(card);
                 grid.appendChild(card);
             });
 
             lucide.createIcons();
+        }
+
+        // Ambil 1 frame statis menjadi gambar JPEG ringan tanpa memutar video
+        function captureStaticFrame(urls, index, callback) {
+            if (!urls || index >= urls.length) {
+                callback(null);
+                return;
+            }
+            const tempVid = document.createElement('video');
+            tempVid.muted = true;
+            tempVid.playsInline = true;
+            tempVid.preload = 'metadata';
+            tempVid.crossOrigin = 'anonymous';
+            tempVid.src = urls[index] + '#t=0.5';
+
+            let done = false;
+            const finish = (res) => {
+                if (done) return;
+                done = true;
+                tempVid.removeAttribute('src');
+                tempVid.load();
+                callback(res);
+            };
+
+            const timer = setTimeout(() => finish(null), 4000);
+
+            tempVid.addEventListener('loadeddata', () => {
+                try {
+                    const canvas = document.createElement('canvas');
+                    canvas.width = 270;
+                    canvas.height = 480;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(tempVid, 0, 0, canvas.width, canvas.height);
+                    const dataUrl = canvas.toDataURL('image/jpeg', 0.65);
+                    clearTimeout(timer);
+                    finish(dataUrl);
+                } catch (e) {
+                    clearTimeout(timer);
+                    finish(null);
+                }
+            }, { once: true });
+
+            tempVid.addEventListener('error', () => {
+                clearTimeout(timer);
+                captureStaticFrame(urls, index + 1, callback);
+            }, { once: true });
         }
 
         // Player Modal Logic
