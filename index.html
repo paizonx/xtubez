@@ -132,10 +132,11 @@
 
             <!-- Right Actions -->
             <div class="flex items-center gap-3">
-                <button onclick="openAddVideoModal()" class="flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/15 px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition">
-                    <i data-lucide="plus" class="w-4 h-4"></i>
-                    <span class="hidden sm:inline">Add Video ID</span>
-                </button>
+                <a href="https://www.facebook.com/groups/yourgroup" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 bg-blue-600/90 hover:bg-blue-600 border border-blue-400/30 px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition shadow-lg shadow-blue-600/20">
+                    <i data-lucide="users" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">Join Facebook Group</span>
+                    <span class="sm:hidden">FB Group</span>
+                </a>
                 <a href="https://t.me/yourgroup" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 bg-netflix-red hover:bg-red-700 px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition shadow-lg shadow-red-600/20">
                     <i data-lucide="send" class="w-4 h-4"></i>
                     <span class="hidden sm:inline">Telegram</span>
@@ -146,8 +147,9 @@
 
     <!-- Hero Banner (Netflix Style - Mobile Optimized) -->
     <header class="relative w-full h-[50vh] sm:h-[62vh] min-h-[340px] flex items-end pb-10 sm:pb-14 overflow-hidden">
-        <!-- Background Gradient Poster (Zero video bandwidth on load) -->
+        <!-- Background Video Preview -->
         <div class="absolute inset-0 bg-gradient-to-br from-[#2a0a0d] via-netflix-dark to-black">
+            <video id="heroVideo" class="w-full h-full object-cover opacity-55" muted loop playsinline autoplay preload="metadata" referrerpolicy="no-referrer"></video>
             <div class="absolute inset-0 bg-gradient-to-t from-netflix-dark via-netflix-dark/45 to-transparent"></div>
             <div class="absolute inset-0 bg-gradient-to-r from-netflix-dark via-netflix-dark/40 to-transparent"></div>
         </div>
@@ -839,6 +841,13 @@
                 .finally(() => {
                     const featured = videoData.mixed[0];
                     if (featured) {
+                        const heroRes = resolveVideoSources(featured);
+                        const heroVid = document.getElementById('heroVideo');
+                        if (heroVid && heroRes.urls[0]) {
+                            heroVid.src = heroRes.urls[0] + '#t=1';
+                            heroVid.load();
+                            heroVid.play().catch(() => {});
+                        }
                         document.getElementById('heroPlayBtn').onclick = () => openPlayer(featured);
                     }
                     renderGrid();
