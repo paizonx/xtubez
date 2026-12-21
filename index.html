@@ -93,11 +93,8 @@
 <body class="bg-netflix-dark text-white min-h-screen flex flex-col">
 
     <!-- 18+ Age Verification Gate Modal -->
-    <div id="ageGateModal" class="fixed inset-0 z-[100] hidden bg-black/95 backdrop-blur-xl flex items-center justify-center p-4">
-        <div class="w-full max-w-md bg-netflix-card border border-white/15 rounded-2xl p-6 sm:p-8 text-center shadow-2xl">
-            <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-netflix-red/15 border border-netflix-red/40 text-netflix-red font-black text-xl mb-4">
-                18+
-            </div>
+    <div id="ageGateModal" class="fixed inset-0 z-[60] hidden bg-black/95 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="w-full max-w-md bg-netflix-card rounded-2xl border border-white/10 p-6 sm:p-8 text-center shadow-2xl">
             <h2 class="text-2xl font-black tracking-tight mb-2">
                 X<span class="text-white">TUBEZ</span> <span class="text-xs font-semibold uppercase tracking-widest text-gray-400 align-middle">Adult Access</span>
             </h2>
@@ -183,14 +180,11 @@
     <!-- Main Content -->
     <main class="flex-1 max-w-7xl mx-auto px-3 sm:px-8 w-full -mt-3 relative z-20 pb-16">
         
-        <!-- Netflix-Style Genre / Tag Filter Strip -->
+        <!-- Netflix-Style Category Filter Strip (All, Ebony, White) -->
         <div class="flex items-center gap-2 mb-5 overflow-x-auto pb-2 no-scrollbar">
             <button onclick="switchGenre('all', this)" class="genre-pill px-4 py-1.5 rounded-full text-xs font-bold bg-netflix-red text-white whitespace-nowrap transition">All</button>
-            <button onclick="switchGenre('exclusive', this)" class="genre-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/15 border border-white/10 text-gray-300 whitespace-nowrap transition">Exclusive</button>
-            <button onclick="switchGenre('amateur', this)" class="genre-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/15 border border-white/10 text-gray-300 whitespace-nowrap transition">Amateur</button>
-            <button onclick="switchGenre('pov', this)" class="genre-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/15 border border-white/10 text-gray-300 whitespace-nowrap transition">POV</button>
-            <button onclick="switchGenre('solo', this)" class="genre-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/15 border border-white/10 text-gray-300 whitespace-nowrap transition">Solo</button>
-            <button onclick="switchGenre('hd', this)" class="genre-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/15 border border-white/10 text-gray-300 whitespace-nowrap transition">Top HD</button>
+            <button onclick="switchGenre('black', this)" class="genre-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/15 border border-white/10 text-gray-300 whitespace-nowrap transition">Ebony</button>
+            <button onclick="switchGenre('white', this)" class="genre-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/15 border border-white/10 text-gray-300 whitespace-nowrap transition">White</button>
         </div>
 
         <!-- Section Header -->
@@ -330,9 +324,18 @@
 
     <!-- Main Application Script -->
     <script>
-        // Built-in minimal fallback (actual catalog loaded from videos.json)
-        let mixedCatalog = [];
-        let videoData = { mixed: [] };
+        // Built-in backup catalog so the site is never blank if videos.json fails to load
+        let mixedCatalog = [
+            "4OOItAN71", "IifxGCk71", "xeoBQplg1", "AgruqdXM1", "iUPd2KLH1",
+            "iiuBMlFN1", "D1fgtkD51", "b34pSuGu1", "c96YltwF1", "GEouLnku1",
+            "bCPCAVcN1", "oMO0L9hx1", "Upr3ptuN1", "5MDr5xag1", "3BrQeCMa1",
+            "5bHdmjdq1", "dLCkQRTl1", "03kuzX7r1", "VkpzQwuZ1", "HVaUKEsX1",
+            "Py2EqlAj1", "lTMEK2sd1", "BzJNbsh91", "Pqj0L0tx1", "DfsBfEil1",
+            "mQrzPtQJ1", "ZKdEAdnw1", "0hDUkDu51", "9JfZeott1", "AJvHbY6v1",
+            "lwO4Kzp71", "R9M7tZRL1", "Z92ek06x1", "XcZWLmxv1", "9RE9OSmV1",
+            "GJpENY8U1", "HOY5Yvzy1", "76uejSHd1", "TfEjL4Da1", "gMMvXYF01"
+        ];
+        let videoData = { mixed: [], black: [], white: [] };
         let currentTab = 'all';
         let currentGenre = 'all';
         let currentPage = 1;
@@ -340,7 +343,7 @@
         let currentPlayingItem = null;
         let fallbackIndex = 0;
 
-        // Shuffle helper so the feed always feels fresh
+        // Fisher-Yates shuffle helper to mix video IDs
         function shuffleArray(arr) {
             const copy = [...arr];
             for (let i = copy.length - 1; i > 0; i--) {
@@ -450,10 +453,16 @@
             currentGenre = genre;
             currentPage = 1;
             document.querySelectorAll('.genre-pill').forEach(p => {
-                p.className = 'genre-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/15 border border-white/10 text-gray-300 whitespace-nowrap transition';
+                p.className = 'genre-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/15 border border-white/10 text-gray-300 whitespace-nowrap transition';
             });
             if (btnEl) {
-                btnEl.className = 'genre-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-netflix-red text-white whitespace-nowrap transition';
+                btnEl.className = 'genre-pill px-4 py-1.5 rounded-full text-xs font-bold bg-netflix-red text-white whitespace-nowrap transition';
+            }
+            const sectionTitle = document.getElementById('sectionTitle');
+            if (sectionTitle) {
+                if (genre === 'black') sectionTitle.textContent = 'Ebony Collection';
+                else if (genre === 'white') sectionTitle.textContent = 'White Collection';
+                else sectionTitle.textContent = 'Featured For You';
             }
             renderGrid();
         }
@@ -690,25 +699,30 @@
                 player.play().catch(() => {});
             });
 
-            // Load external videos.json from hosting, merge & shuffle
+            // Load external videos.json from hosting (supports black & white split)
             fetch('./videos.json?v=' + Date.now())
-                .then(r => { if (!r.ok) throw new Error(); return r.json(); })
+                .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
                 .then(data => {
-                    const externalItems = Array.isArray(data)
-                        ? data
-                        : [
-                            ...(Array.isArray(data.videos) ? data.videos : []),
-                            ...(Array.isArray(data.videy) ? data.videy.map(id => id.startsWith('v:') ? id : 'v:' + id) : []),
-                            ...(Array.isArray(data.twimg) ? data.twimg.map(id => id.startsWith('t:') ? id : 't:' + id) : []),
-                            ...(Array.isArray(data.baddiehub) ? data.baddiehub.map(id => id.startsWith('b:') ? id : 'b:' + id) : []),
-                            ...(Array.isArray(data.trending) ? data.trending : []),
-                            ...(Array.isArray(data.popular) ? data.popular : [])
-                        ];
-                    if (externalItems.length > 0) {
-                        videoData.mixed = shuffleArray(Array.from(new Set(externalItems)));
+                    const blackList = Array.isArray(data.black) ? data.black : [];
+                    const whiteList = Array.isArray(data.white) ? data.white : [];
+                    const otherItems = [
+                        ...(Array.isArray(data.videos) ? data.videos : []),
+                        ...(Array.isArray(data.videy) ? data.videy.map(id => String(id).startsWith('v:') ? id : 'v:' + id) : []),
+                        ...(Array.isArray(data.twimg) ? data.twimg.filter(id => !String(id).includes('CONTOH_')).map(id => String(id).startsWith('t:') ? id : 't:' + id) : []),
+                        ...(Array.isArray(data.baddiehub) ? data.baddiehub.filter(id => !String(id).includes('CONTOH_')).map(id => String(id).startsWith('b:') ? id : 'b:' + id) : [])
+                    ];
+
+                    videoData.black = shuffleArray(Array.from(new Set(blackList)));
+                    videoData.white = shuffleArray(Array.from(new Set(whiteList)));
+
+                    const combined = [...blackList, ...whiteList, ...otherItems];
+                    if (combined.length > 0) {
+                        videoData.mixed = shuffleArray(Array.from(new Set(combined)));
                     }
                 })
-                .catch(() => { /* Keep empty/fallback if videos.json not found */ })
+                .catch(err => {
+                    console.warn('videos.json tidak terbaca, menggunakan backup internal:', err);
+                })
                 .finally(() => {
                     const featured = videoData.mixed[0];
                     if (featured) {
