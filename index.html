@@ -93,7 +93,7 @@
 <body class="bg-netflix-dark text-white min-h-screen flex flex-col">
 
     <!-- 18+ Age Verification Gate Modal -->
-    <div id="ageGateModal" class="fixed inset-0 z-[60] hidden bg-black/95 backdrop-blur-md flex items-center justify-center p-4">
+    <div id="ageGateModal" class="fixed inset-0 z-[70] hidden bg-black/95 backdrop-blur-md flex items-center justify-center p-4">
         <div class="w-full max-w-md bg-netflix-card rounded-2xl border border-white/10 p-6 sm:p-8 text-center shadow-2xl">
             <h2 class="text-2xl font-black tracking-tight mb-2">
                 X<span class="text-white">TUBEZ</span> <span class="text-xs font-semibold uppercase tracking-widest text-gray-400 align-middle">Adult Access</span>
@@ -295,6 +295,9 @@
                 </div>
                 <div class="flex items-center justify-between sm:justify-end gap-3">
                     <span class="text-[11px] text-gray-500 font-mono" id="playerVideoId">---</span>
+                    <a href="https://t.me/yourgroup" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 px-3 py-2 bg-sky-500/20 hover:bg-sky-500/30 border border-sky-500/40 text-sky-300 rounded-lg text-xs font-bold transition shrink-0">
+                        <i data-lucide="send" class="w-3.5 h-3.5"></i> Telegram
+                    </a>
                     <a href="https://brillianceradiant.com/es8hr2ztp?key=bc9c60bed73ac8339a7e8082cfaa1519" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 px-4 py-2 bg-netflix-red hover:bg-red-700 rounded-lg text-xs font-bold transition shrink-0">
                         <i data-lucide="flame" class="w-3.5 h-3.5"></i> Trending X Video
                     </a>
@@ -388,7 +391,13 @@
             if (isAdult) {
                 localStorage.setItem('xtubez_age_verified', '1');
                 document.getElementById('ageGateModal').classList.add('hidden');
-                document.body.style.overflow = '';
+                const modalOpen = !document.getElementById('playerModal').classList.contains('hidden');
+                if (modalOpen) {
+                    const player = document.getElementById('modalVideoPlayer');
+                    if (player && player.src) player.play().catch(() => {});
+                } else {
+                    document.body.style.overflow = '';
+                }
             } else {
                 window.location.href = 'https://www.google.com';
             }
@@ -643,7 +652,12 @@
 
             player.src = resolved.urls[0];
             player.load();
-            player.play().catch(() => {});
+            const isVerified = localStorage.getItem('xtubez_age_verified') === '1';
+            if (isVerified) {
+                player.play().catch(() => {});
+            } else {
+                document.getElementById('ageGateModal').classList.remove('hidden');
+            }
 
             modal.classList.remove('hidden');
             setTimeout(() => modal.classList.remove('opacity-0'), 10);
