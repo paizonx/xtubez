@@ -505,18 +505,22 @@
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
                         const vid = entry.target;
-                        if (vid.dataset.src) {
+                        if (vid.dataset.src && !vid.src) {
+                            vid.preload = 'metadata';
                             vid.src = vid.dataset.src;
                             vid.load();
                         }
                         obs.unobserve(vid);
                     }
                 });
-            }, { rootMargin: '250px' });
+            }, { rootMargin: '50px' });
+
+            const isTouchDevice = window.matchMedia('(hover: none)').matches;
 
             pageItems.forEach((rawId, idx) => {
                 const resolved = resolveVideoSources(rawId);
-                const previewUrl = resolved.urls[0] + '#t=0.5';
+                // Gunakan #t=0.001 agar browser hanya mengambil frame awal paling ringan
+                const previewUrl = resolved.urls[0] + '#t=0.001';
 
                 const card = document.createElement('div');
                 card.className = 'video-card relative bg-netflix-card rounded-xl overflow-hidden cursor-pointer border border-white/5 aspect-[9/16] group';
@@ -526,8 +530,8 @@
                     </div>
                     <video
                         data-src="${previewUrl}"
-                        class="w-full h-full object-cover opacity-0 transition-opacity duration-500 relative z-10"
-                        muted playsinline loop preload="metadata" referrerpolicy="no-referrer">
+                        class="w-full h-full object-cover opacity-0 transition-opacity duration-300 relative z-10"
+                        muted playsinline loop preload="none" disablePictureInPicture referrerpolicy="no-referrer">
                     </video>
                     <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20 z-20"></div>
                     <span class="absolute top-2.5 left-2.5 z-30 px-2 py-0.5 rounded bg-netflix-red/90 backdrop-blur-sm text-[10px] font-bold tracking-wide text-white">
@@ -550,15 +554,28 @@
 
                 vidEl.addEventListener('loadeddata', () => {
                     vidEl.classList.remove('opacity-0');
-                    skel.style.display = 'none';
+                    if (skel) skel.style.display = 'none';
                 });
 
-                card.addEventListener('mouseenter', () => {
-                    vidEl.play().catch(() => {});
+                // Fallback jika video utama lambat/gagal dimuat sebagai preview
+                let previewFallbackIdx = 0;
+                vidEl.addEventListener('error', () => {
+                    if (previewFallbackIdx < resolved.urls.length - 1) {
+                        previewFallbackIdx++;
+                        vidEl.src = resolved.urls[previewFallbackIdx] + '#t=0.001';
+                        vidEl.load();
+                    }
                 });
-                card.addEventListener('mouseleave', () => {
-                    vidEl.pause();
-                });
+
+                // Hanya jalankan preview bergerak saat hover di desktop (agar mobile tidak berat)
+                if (!isTouchDevice) {
+                    card.addEventListener('mouseenter', () => {
+                        vidEl.play().catch(() => {});
+                    });
+                    card.addEventListener('mouseleave', () => {
+                        vidEl.pause();
+                    });
+                }
                 card.addEventListener('click', () => openPlayer(rawId));
 
                 grid.appendChild(card);
