@@ -500,8 +500,23 @@
 
             grid.innerHTML = '';
 
-            // Instant CSS/SVG poster cards (0ms load time, zero background video requests)
+            // Lazy-load static frame thumbnails only when cards enter viewport
+            const observer = new IntersectionObserver((entries, obs) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const vid = entry.target;
+                        if (vid.dataset.src) {
+                            vid.src = vid.dataset.src;
+                            vid.load();
+                        }
+                        obs.unobserve(vid);
+                    }
+                });
+            }, { rootMargin: '80px' });
+
             pageItems.forEach((rawId, idx) => {
+                const resolved = resolveVideoSources(rawId);
+                const thumbUrl = resolved.urls[0] + '#t=0.5';
                 const isBlack = videoData.black.includes(rawId);
                 const accentClass = isBlack
                     ? 'from-amber-900/40 via-zinc-900 to-black'
@@ -511,21 +526,37 @@
                 card.dataset.rawId = rawId;
                 card.className = 'video-card relative bg-netflix-card rounded-xl overflow-hidden cursor-pointer border border-white/5 aspect-[9/16] group';
                 card.innerHTML = `
-                    <div class="absolute inset-0 bg-gradient-to-br ${accentClass} flex flex-col items-center justify-center gap-2">
-                        <div class="w-12 h-12 rounded-full bg-white/10 group-hover:bg-netflix-red/90 border border-white/20 flex items-center justify-center shadow-lg transition-colors">
-                            <i data-lucide="play" class="w-5 h-5 text-white fill-white ml-0.5"></i>
-                        </div>
-                        <span class="text-[10px] font-semibold tracking-wider text-zinc-400 uppercase">Tap to Play</span>
+                    <div class="absolute inset-0 bg-gradient-to-br ${accentClass} flex items-center justify-center skeleton">
+                        <i data-lucide="play" class="w-8 h-8 text-white/30"></i>
                     </div>
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/20 z-10 pointer-events-none"></div>
-                    <span class="absolute top-2.5 left-2.5 z-20 px-2 py-0.5 rounded bg-netflix-red/90 backdrop-blur-sm text-[10px] font-bold tracking-wide text-white">
+                    <video
+                        data-src="${thumbUrl}"
+                        class="w-full h-full object-cover opacity-0 transition-opacity duration-300 relative z-10 pointer-events-none"
+                        muted playsinline preload="none" referrerpolicy="no-referrer">
+                    </video>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/20 z-20 pointer-events-none"></div>
+                    <div class="absolute inset-0 flex items-center justify-center z-20 pointer-events-none opacity-80 group-hover:opacity-100 transition-opacity">
+                        <div class="w-11 h-11 rounded-full bg-black/50 group-hover:bg-netflix-red/90 border border-white/25 flex items-center justify-center shadow-lg transition-colors">
+                            <i data-lucide="play" class="w-4 h-4 text-white fill-white ml-0.5"></i>
+                        </div>
+                    </div>
+                    <span class="absolute top-2.5 left-2.5 z-30 px-2 py-0.5 rounded bg-netflix-red/90 backdrop-blur-sm text-[10px] font-bold tracking-wide text-white">
                         18+ HD
                     </span>
-                    <div class="absolute bottom-2.5 left-2.5 right-2.5 z-20 flex items-center justify-between text-[11px] font-medium text-gray-300">
+                    <div class="absolute bottom-2.5 left-2.5 right-2.5 z-30 flex items-center justify-between text-[11px] font-medium text-gray-300">
                         <span class="truncate">Clip #${start + idx + 1}</span>
                         <span class="text-netflix-red font-bold">HD</span>
                     </div>
                 `;
+
+                const vidEl = card.querySelector('video');
+                const skel = card.querySelector('.skeleton');
+                observer.observe(vidEl);
+
+                vidEl.addEventListener('loadeddata', () => {
+                    vidEl.classList.remove('opacity-0');
+                    if (skel) skel.style.display = 'none';
+                });
 
                 card.addEventListener('click', () => openPlayer(rawId));
                 grid.appendChild(card);
