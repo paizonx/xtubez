@@ -300,11 +300,10 @@
                     </button>
                 </div>
                 <div class="flex items-center justify-between sm:justify-end gap-3">
-                    <span class="text-[11px] text-gray-500 font-mono" id="playerVideoId">---</span>
                     <a href="https://t.me/yourgroup" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 px-3 py-2 bg-sky-500/20 hover:bg-sky-500/30 border border-sky-500/40 text-sky-300 rounded-lg text-xs font-bold transition shrink-0">
                         <i data-lucide="send" class="w-3.5 h-3.5"></i> Telegram
                     </a>
-                    <a href="https://brillianceradiant.com/es8hr2ztp?key=bc9c60bed73ac8339a7e8082cfaa1519" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 px-4 py-2 bg-netflix-red hover:bg-red-700 rounded-lg text-xs font-bold transition shrink-0">
+                    <a id="smartlinkCtaBtn" href="#" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 px-4 py-2 bg-netflix-red hover:bg-red-700 rounded-lg text-xs font-bold transition shrink-0">
                         <i data-lucide="flame" class="w-3.5 h-3.5"></i> Trending X Video
                     </a>
                 </div>
@@ -351,13 +350,41 @@
 
     <!-- Main Application Script -->
     <script>
+        // ============================================================
+        // KONFIGURASI IKLAN TERPUSAT (Ubah semua iklan Anda di sini)
+        // ============================================================
+        const AD_CONFIG = {
+            // 1. Iklan Banner 320x50 (Khusus di dalam Pemutar Video)
+            banner: {
+                enabled: true,
+                key: 'bfa74769ae5255e7624f87db04c83124',
+                scriptUrl: 'https://doledishinflict.com/bfa74769ae5255e7624f87db04c83124/invoke.js',
+                width: 320,
+                height: 50
+            },
+            // 2. Iklan Popunder (Dimuat sekali saat pemutar video dibuka)
+            popunder: {
+                enabled: false, // Ubah ke true jika ingin mengaktifkan Popunder
+                scriptUrl: 'https://GANTI_DENGAN_SCRIPT_POPUNDER_ANDA.js'
+            },
+            // 3. Iklan Smartlink (Tombol CTA "Trending X Video" di pemutar)
+            smartlink: {
+                enabled: true,
+                url: 'https://brillianceradiant.com/es8hr2ztp?key=bc9c60bed73ac8339a7e8082cfaa1519',
+                label: 'Trending X Video'
+            }
+        };
+
         // Built-in backup catalog so the site is never blank if videos.json fails to load
         let mixedCatalog = [
-            "4OOItAN71", "IifxGCk71", "hWJW0wNA1", "xeoBQplg1", "AgruqdXM1",
-            "PmuULO3E1", "iUPd2KLH1", "iiuBMlFN1", "ProO99h71", "D1fgtkD51",
-            "b34pSuGu1", "gEFoy8tc1", "c96YltwF1", "GEouLnku1", "l2RWJ5CO1",
-            "bCPCAVcN1", "oMO0L9hx1", "o4gClnRB1", "Upr3ptuN1", "5MDr5xag1",
-            "JVGhLy331", "3BrQeCMa1", "5bHdmjdq1", "7MQ57iym1", "dLCkQRTl1"
+            "4OOItAN71", "IifxGCk71", "xeoBQplg1", "AgruqdXM1", "iUPd2KLH1",
+            "iiuBMlFN1", "D1fgtkD51", "b34pSuGu1", "c96YltwF1", "GEouLnku1",
+            "bCPCAVcN1", "oMO0L9hx1", "Upr3ptuN1", "5MDr5xag1", "3BrQeCMa1",
+            "5bHdmjdq1", "dLCkQRTl1", "03kuzX7r1", "VkpzQwuZ1", "HVaUKEsX1",
+            "Py2EqlAj1", "lTMEK2sd1", "BzJNbsh91", "Pqj0L0tx1", "DfsBfEil1",
+            "mQrzPtQJ1", "ZKdEAdnw1", "0hDUkDu51", "9JfZeott1", "AJvHbY6v1",
+            "lwO4Kzp71", "R9M7tZRL1", "Z92ek06x1", "XcZWLmxv1", "9RE9OSmV1",
+            "GJpENY8U1", "HOY5Yvzy1", "76uejSHd1", "TfEjL4Da1", "gMMvXYF01"
         ];
         let videoData = { mixed: [], ebony: [], white: [], asian: [] };
         let currentTab = 'all';
@@ -378,34 +405,79 @@
         }
         videoData.mixed = shuffleArray(mixedCatalog);
 
-        // Return the actual category list from videos.json (Ebony / White / Asian / All)
-        function getActiveList() {
-            if (currentGenre === 'ebony') {
-                return videoData.ebony;
-            }
-            if (currentGenre === 'white') {
-                return videoData.white;
-            }
-            if (currentGenre === 'asian') {
-                return videoData.asian;
-            }
-            return videoData.mixed || [];
-        }
-
         // 18+ Age Gate handler
         function confirmAge(isAdult) {
             if (isAdult) {
                 localStorage.setItem('xtubez_age_verified', '1');
                 document.getElementById('ageGateModal').classList.add('hidden');
-                const modalOpen = !document.getElementById('playerModal').classList.contains('hidden');
-                if (modalOpen) {
-                    const player = document.getElementById('modalVideoPlayer');
-                    if (player && player.src) player.play().catch(() => {});
-                } else {
-                    document.body.style.overflow = '';
-                }
+                document.body.style.overflow = '';
             } else {
                 window.location.href = 'https://www.google.com';
+            }
+        }
+
+        // Return the active video list based on selected category tab
+        function getActiveList() {
+            if (currentGenre === 'ebony') return videoData.ebony || [];
+            if (currentGenre === 'white') return videoData.white || [];
+            if (currentGenre === 'asian') return videoData.asian || [];
+            return videoData.mixed || [];
+        }
+
+        // Inject Adsterra Banner, Popunder & Smartlink strictly inside the player modal
+        let popunderInjected = false;
+        function loadPlayerAds() {
+            // 1. Banner 320x50
+            const adSlot = document.getElementById('playerAdSlot');
+            if (adSlot) {
+                adSlot.innerHTML = '';
+                if (AD_CONFIG.banner.enabled) {
+                    adSlot.classList.remove('hidden');
+                    const iframe = document.createElement('iframe');
+                    iframe.style.width = AD_CONFIG.banner.width + 'px';
+                    iframe.style.height = AD_CONFIG.banner.height + 'px';
+                    iframe.style.border = '0';
+                    iframe.scrolling = 'no';
+                    iframe.title = 'Advertisement';
+                    iframe.srcdoc = `<!DOCTYPE html><html><body style="margin:0;padding:0;background:#000;display:flex;justify-content:center;align-items:center;">
+                        <script type="text/javascript">
+                            atOptions = {
+                                'key' : '${AD_CONFIG.banner.key}',
+                                'format' : 'iframe',
+                                'height' : ${AD_CONFIG.banner.height},
+                                'width' : ${AD_CONFIG.banner.width},
+                                'params' : {}
+                            };
+                        <\/script>
+                        <script type="text/javascript" src="${AD_CONFIG.banner.scriptUrl}"><\/script>
+                    </body></html>`;
+                    adSlot.appendChild(iframe);
+                } else {
+                    adSlot.classList.add('hidden');
+                }
+            }
+
+            // 2. Popunder (disuntikkan sekali saja per sesi saat pemutar dibuka)
+            if (AD_CONFIG.popunder.enabled && !popunderInjected && AD_CONFIG.popunder.scriptUrl.startsWith('http')) {
+                const s = document.createElement('script');
+                s.type = 'text/javascript';
+                s.src = AD_CONFIG.popunder.scriptUrl;
+                s.async = true;
+                document.body.appendChild(s);
+                popunderInjected = true;
+            }
+
+            // 3. Smartlink CTA Button
+            const smartBtn = document.getElementById('smartlinkCtaBtn');
+            if (smartBtn) {
+                if (AD_CONFIG.smartlink.enabled && AD_CONFIG.smartlink.url) {
+                    smartBtn.href = AD_CONFIG.smartlink.url;
+                    smartBtn.classList.remove('hidden');
+                    smartBtn.innerHTML = `<i data-lucide="flame" class="w-3.5 h-3.5"></i> ${AD_CONFIG.smartlink.label}`;
+                    lucide.createIcons();
+                } else {
+                    smartBtn.classList.add('hidden');
+                }
             }
         }
 
@@ -450,33 +522,6 @@
             const sectionTitle = document.getElementById('sectionTitle');
             if (sectionTitle) sectionTitle.textContent = 'Featured For You';
             renderGrid();
-        }
-
-        // Inject Adsterra banner strictly inside the player modal
-        function loadPlayerAds() {
-            const adSlot = document.getElementById('playerAdSlot');
-            if (!adSlot) return;
-            adSlot.innerHTML = '';
-
-            const iframe = document.createElement('iframe');
-            iframe.style.width = '320px';
-            iframe.style.height = '50px';
-            iframe.style.border = '0';
-            iframe.scrolling = 'no';
-            iframe.title = 'Advertisement';
-            iframe.srcdoc = `<!DOCTYPE html><html><body style="margin:0;padding:0;background:#000;display:flex;justify-content:center;align-items:center;">
-                <script type="text/javascript">
-                    atOptions = {
-                        'key' : 'bfa74769ae5255e7624f87db04c83124',
-                        'format' : 'iframe',
-                        'height' : 50,
-                        'width' : 320,
-                        'params' : {}
-                    };
-                <\/script>
-                <script type="text/javascript" src="https://doledishinflict.com/bfa74769ae5255e7624f87db04c83124/invoke.js"><\/script>
-            </body></html>`;
-            adSlot.appendChild(iframe);
         }
 
         function switchGenre(genre, btnEl) {
@@ -596,7 +641,6 @@
 
             document.getElementById('playerSourceBadge').textContent = 'HD';
             document.getElementById('playerTitle').textContent = 'XTUBEZ • Now Playing';
-            document.getElementById('playerVideoId').textContent = rawId;
 
             // Update browser URL cleanly to https://xtubez.com/idvideo
             const cleanId = String(rawId).replace(/^\/+|\/+$/g, '');
