@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>XTUBEZ | Premium HD Video Gallery</title>
     <meta name="description" content="Watch trending and popular videos in high definition on xtubez.com. Fast, seamless streaming experience.">
-    <meta name="profiton-domain-verification" content="c6713fb4eb429f3c6f46f5cba941c58e1d4aa5766a515a616f5cbe1e32960f6d" />
     <meta property="og:site_name" content="XTUBEZ">
     <meta property="og:title" content="XTUBEZ - Premium HD Video Streaming">
     <meta property="og:url" content="https://xtubez.com/">
@@ -182,19 +181,23 @@
     <!-- Main Content -->
     <main class="flex-1 max-w-7xl mx-auto px-3 sm:px-8 w-full -mt-3 relative z-20 pb-16">
         
-        <!-- Prominent Two-Group Category Switcher (All / Ebony / White) -->
-        <div class="grid grid-cols-3 gap-2 sm:gap-3 mb-6">
+        <!-- Category Switcher (All / Ebony / White / Asian) -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 mb-6">
             <button onclick="switchGenre('all', this)" class="genre-pill flex items-center justify-center gap-2 py-3 px-3 rounded-xl text-xs sm:text-sm font-bold bg-netflix-red text-white shadow-lg shadow-red-600/25 border border-netflix-red transition">
                 <i data-lucide="layers" class="w-4 h-4"></i>
                 <span>All Mix</span>
             </button>
-            <button onclick="switchGenre('black', this)" class="genre-pill flex items-center justify-center gap-2 py-3 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-white/5 hover:bg-white/15 border border-white/10 text-gray-200 transition">
+            <button onclick="switchGenre('ebony', this)" class="genre-pill flex items-center justify-center gap-2 py-3 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-white/5 hover:bg-white/15 border border-white/10 text-gray-200 transition">
                 <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
                 <span>Ebony</span>
             </button>
             <button onclick="switchGenre('white', this)" class="genre-pill flex items-center justify-center gap-2 py-3 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-white/5 hover:bg-white/15 border border-white/10 text-gray-200 transition">
                 <span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>
                 <span>White</span>
+            </button>
+            <button onclick="switchGenre('asian', this)" class="genre-pill flex items-center justify-center gap-2 py-3 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-white/5 hover:bg-white/15 border border-white/10 text-gray-200 transition">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span>Asian</span>
             </button>
         </div>
 
@@ -350,16 +353,13 @@
     <script>
         // Built-in backup catalog so the site is never blank if videos.json fails to load
         let mixedCatalog = [
-            "4OOItAN71", "IifxGCk71", "xeoBQplg1", "AgruqdXM1", "iUPd2KLH1",
-            "iiuBMlFN1", "D1fgtkD51", "b34pSuGu1", "c96YltwF1", "GEouLnku1",
-            "bCPCAVcN1", "oMO0L9hx1", "Upr3ptuN1", "5MDr5xag1", "3BrQeCMa1",
-            "5bHdmjdq1", "dLCkQRTl1", "03kuzX7r1", "VkpzQwuZ1", "HVaUKEsX1",
-            "Py2EqlAj1", "lTMEK2sd1", "BzJNbsh91", "Pqj0L0tx1", "DfsBfEil1",
-            "mQrzPtQJ1", "ZKdEAdnw1", "0hDUkDu51", "9JfZeott1", "AJvHbY6v1",
-            "lwO4Kzp71", "R9M7tZRL1", "Z92ek06x1", "XcZWLmxv1", "9RE9OSmV1",
-            "GJpENY8U1", "HOY5Yvzy1", "76uejSHd1", "TfEjL4Da1", "gMMvXYF01"
+            "4OOItAN71", "IifxGCk71", "hWJW0wNA1", "xeoBQplg1", "AgruqdXM1",
+            "PmuULO3E1", "iUPd2KLH1", "iiuBMlFN1", "ProO99h71", "D1fgtkD51",
+            "b34pSuGu1", "gEFoy8tc1", "c96YltwF1", "GEouLnku1", "l2RWJ5CO1",
+            "bCPCAVcN1", "oMO0L9hx1", "o4gClnRB1", "Upr3ptuN1", "5MDr5xag1",
+            "JVGhLy331", "3BrQeCMa1", "5bHdmjdq1", "7MQ57iym1", "dLCkQRTl1"
         ];
-        let videoData = { mixed: [], black: [], white: [] };
+        let videoData = { mixed: [], ebony: [], white: [], asian: [] };
         let currentTab = 'all';
         let currentGenre = 'all';
         let currentPage = 1;
@@ -378,13 +378,16 @@
         }
         videoData.mixed = shuffleArray(mixedCatalog);
 
-        // Return the actual category list from videos.json (Black / White / All)
+        // Return the actual category list from videos.json (Ebony / White / Asian / All)
         function getActiveList() {
-            if (currentGenre === 'black') {
-                return videoData.black.length > 0 ? videoData.black : videoData.mixed;
+            if (currentGenre === 'ebony') {
+                return videoData.ebony;
             }
             if (currentGenre === 'white') {
-                return videoData.white.length > 0 ? videoData.white : videoData.mixed;
+                return videoData.white;
+            }
+            if (currentGenre === 'asian') {
+                return videoData.asian;
             }
             return videoData.mixed || [];
         }
@@ -429,7 +432,6 @@
             const filename = cleanId.includes('.') ? cleanId : cleanId + '.mp4';
             const videyPrimary = 'https://cdn2.videy.co/' + encodeURIComponent(filename);
             const videyFallback = 'https://cdn.videy.co/' + encodeURIComponent(filename);
-            // Untuk twimg/baddiehub yang memiliki subfolder (contoh: amplify_video/123/vid/720x1280/abc.mp4), jangan di-encode slash-nya
             const twimgUrl = 'https://video.twimg.com/' + filename.replace(/^\/+/, '');
             const baddiehubUrl = 'https://cdn.baddiehub.com/' + filename.replace(/^\/+/, '');
 
@@ -488,9 +490,10 @@
             }
             const sectionTitle = document.getElementById('sectionTitle');
             if (sectionTitle) {
-                if (genre === 'black') sectionTitle.textContent = 'Ebony Collection';
+                if (genre === 'ebony') sectionTitle.textContent = 'Ebony Collection';
                 else if (genre === 'white') sectionTitle.textContent = 'White Collection';
-                else sectionTitle.textContent = 'All Videos (Ebony & White)';
+                else if (genre === 'asian') sectionTitle.textContent = 'Asian Collection';
+                else sectionTitle.textContent = 'All Videos (Ebony, White & Asian)';
             }
             renderGrid();
         }
@@ -529,10 +532,13 @@
             pageItems.forEach((rawId, idx) => {
                 const resolved = resolveVideoSources(rawId);
                 const thumbUrl = resolved.urls[0] + '#t=0.5';
-                const isBlack = videoData.black.includes(rawId);
-                const accentClass = isBlack
+                const isEbony = videoData.ebony.includes(rawId);
+                const isAsian = videoData.asian.includes(rawId);
+                const accentClass = isEbony
                     ? 'from-amber-900/40 via-zinc-900 to-black'
-                    : 'from-sky-900/40 via-zinc-900 to-black';
+                    : isAsian
+                        ? 'from-emerald-900/40 via-zinc-900 to-black'
+                        : 'from-sky-900/40 via-zinc-900 to-black';
 
                 const card = document.createElement('div');
                 card.dataset.rawId = rawId;
@@ -575,52 +581,6 @@
             });
 
             lucide.createIcons();
-        }
-
-        // Ambil 1 frame statis menjadi gambar JPEG ringan tanpa memutar video
-        function captureStaticFrame(urls, index, callback) {
-            if (!urls || index >= urls.length) {
-                callback(null);
-                return;
-            }
-            const tempVid = document.createElement('video');
-            tempVid.muted = true;
-            tempVid.playsInline = true;
-            tempVid.preload = 'metadata';
-            tempVid.crossOrigin = 'anonymous';
-            tempVid.src = urls[index] + '#t=0.5';
-
-            let done = false;
-            const finish = (res) => {
-                if (done) return;
-                done = true;
-                tempVid.removeAttribute('src');
-                tempVid.load();
-                callback(res);
-            };
-
-            const timer = setTimeout(() => finish(null), 4000);
-
-            tempVid.addEventListener('loadeddata', () => {
-                try {
-                    const canvas = document.createElement('canvas');
-                    canvas.width = 270;
-                    canvas.height = 480;
-                    const ctx = canvas.getContext('2d');
-                    ctx.drawImage(tempVid, 0, 0, canvas.width, canvas.height);
-                    const dataUrl = canvas.toDataURL('image/jpeg', 0.65);
-                    clearTimeout(timer);
-                    finish(dataUrl);
-                } catch (e) {
-                    clearTimeout(timer);
-                    finish(null);
-                }
-            }, { once: true });
-
-            tempVid.addEventListener('error', () => {
-                clearTimeout(timer);
-                captureStaticFrame(urls, index + 1, callback);
-            }, { once: true });
         }
 
         // Player Modal Logic
@@ -688,6 +648,7 @@
                 document.body.style.overflow = '';
             }, 300);
         }
+
         // Direct Social Media Share (replaces Copy Link)
         function shareToSocial(platform) {
             if (!currentPlayingItem) return;
@@ -728,22 +689,6 @@
             closeAddVideoModal();
             renderGrid();
             openPlayer(val, srcType);
-        }
-
-        // Share Link Copy
-        function copyShareLink() {
-            if (!currentPlayingItem) return;
-            const shareUrl = `${window.location.origin}${window.location.pathname}?v=${encodeURIComponent(currentPlayingItem.rawId)}`;
-            const temp = document.createElement('input');
-            temp.value = shareUrl;
-            document.body.appendChild(temp);
-            temp.select();
-            document.execCommand('copy');
-            document.body.removeChild(temp);
-
-            const toast = document.getElementById('toast');
-            toast.classList.remove('opacity-0');
-            setTimeout(() => toast.classList.add('opacity-0'), 2000);
         }
 
         // Event Listeners
@@ -815,12 +760,13 @@
                 player.play().catch(() => {});
             });
 
-            // Load external videos.json from hosting (supports black & white split)
+            // Load external videos.json from hosting (supports ebony, white & asian split)
             fetch('./videos.json?v=' + Date.now())
                 .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
                 .then(data => {
-                    const blackList = Array.isArray(data.black) ? data.black : [];
+                    const ebonyList = Array.isArray(data.ebony) ? data.ebony : (Array.isArray(data.black) ? data.black : []);
                     const whiteList = Array.isArray(data.white) ? data.white : [];
+                    const asianList = Array.isArray(data.asian) ? data.asian : [];
                     const otherItems = [
                         ...(Array.isArray(data.videos) ? data.videos : []),
                         ...(Array.isArray(data.videy) ? data.videy.map(id => String(id).startsWith('v:') ? id : 'v:' + id) : []),
@@ -828,10 +774,11 @@
                         ...(Array.isArray(data.baddiehub) ? data.baddiehub.filter(id => !String(id).includes('CONTOH_')).map(id => String(id).startsWith('b:') ? id : 'b:' + id) : [])
                     ];
 
-                    videoData.black = shuffleArray(Array.from(new Set(blackList)));
+                    videoData.ebony = shuffleArray(Array.from(new Set(ebonyList)));
                     videoData.white = shuffleArray(Array.from(new Set(whiteList)));
+                    videoData.asian = shuffleArray(Array.from(new Set(asianList)));
 
-                    const combined = [...blackList, ...whiteList, ...otherItems];
+                    const combined = [...ebonyList, ...whiteList, ...asianList, ...otherItems];
                     if (combined.length > 0) {
                         videoData.mixed = shuffleArray(Array.from(new Set(combined)));
                     }
