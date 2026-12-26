@@ -79,7 +79,7 @@
             </a>
 
             <div class="flex items-center gap-2 sm:gap-3">
-                <a href="https://www.facebook.com/groups/yourgroup" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition shadow-lg shadow-blue-600/20">
+                <a href="https://www.facebook.com/groups/moodxsweet" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition shadow-lg shadow-blue-600/20">
                     <i data-lucide="users" class="w-3.5 h-3.5"></i>
                     <span class="hidden sm:inline">Join Facebook Group</span>
                     <span class="sm:hidden">FB Group</span>
@@ -256,6 +256,8 @@
                 document.getElementById('ageGateModal').classList.add('hidden');
                 const player = document.getElementById('mainVideoPlayer');
                 if (player && player.src && !document.getElementById('playerModal').classList.contains('hidden')) {
+                    // Muat iklan hanya setelah pengunjung menekan tombol 18+
+                    loadPlayerAds();
                     player.play().catch(() => {});
                 }
             } else {
@@ -448,13 +450,13 @@
             errorBox.classList.add('hidden');
             loading.classList.remove('hidden');
 
-            // Muat iklan hanya saat pemutar dibuka
-            loadPlayerAds();
-
+            // Hanya muat iklan langsung jika pengunjung sudah terverifikasi 18+
+            // (Bot Facebook yang belum klik "I am 18+ — Enter" tidak akan memicu skrip iklan)
             player.src = resolved.urls[0];
             player.load();
 
             if (localStorage.getItem('xtubez_age_verified') === '1') {
+                loadPlayerAds();
                 player.play().catch(() => {});
             } else {
                 document.getElementById('ageGateModal').classList.remove('hidden');
