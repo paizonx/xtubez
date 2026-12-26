@@ -3,21 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>XTUBEZ | Premium HD Video Gallery</title>
-    <meta name="description" content="Watch trending and popular videos in high definition on xtubez.com. Fast, seamless streaming experience.">
+    <title>XTUBEZ | HD Videos</title>
+    <meta name="description" content="Watch HD videos instantly on xtubez.com.">
     <meta property="og:site_name" content="XTUBEZ">
-    <meta property="og:title" content="XTUBEZ - Premium HD Video Streaming">
+    <meta property="og:title" content="XTUBEZ - HD Videos">
     <meta property="og:url" content="https://xtubez.com/">
-    <!-- Bypass Hotlink Protection -->
     <meta name="referrer" content="no-referrer">
 
-    <!-- Preconnect for faster video loading -->
     <link rel="preconnect" href="https://cdn.videy.co" crossorigin>
     <link rel="preconnect" href="https://cdn2.videy.co" crossorigin>
     <link rel="preconnect" href="https://video.twimg.com" crossorigin>
     <link rel="preconnect" href="https://cdn.baddiehub.com" crossorigin>
 
-    <!-- Tailwind CSS & Lucide Icons -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
 
@@ -29,65 +26,25 @@
                     colors: {
                         netflix: {
                             red: '#E50914',
-                            dark: '#141414',
-                            darker: '#0B0B0B',
-                            card: '#181818',
-                            hover: '#2F2F2F'
+                            dark: '#0B0B0B',
+                            card: '#141414'
                         }
                     },
-                    fontFamily: {
-                        sans: ['Inter', 'system-ui', 'sans-serif'],
-                    }
+                    fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }
                 }
             }
         }
     </script>
-
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap');
-
         body {
-            background-color: #141414;
-            color: #ffffff;
-            overflow-x: hidden;
+            background-color: #0B0B0B;
+            color: #fff;
+            min-height: 100vh;
             -webkit-font-smoothing: antialiased;
         }
-
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #141414;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #333;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #555;
-        }
-
-        /* Navbar gradient transition */
-        .nav-gradient {
-            background: linear-gradient(180deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0) 100%);
-        }
-        .nav-solid {
-            background-color: rgba(20, 20, 20, 0.95);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(255,255,255,0.08);
-        }
-
-        /* Card hover zoom effect */
-        .video-card {
-            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease;
-        }
-        .video-card:hover {
-            transform: scale(1.04) translateY(-4px);
-            z-index: 20;
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.8);
-        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
 </head>
 <body class="bg-netflix-dark text-white min-h-screen flex flex-col">
@@ -96,10 +53,10 @@
     <div id="ageGateModal" class="fixed inset-0 z-[70] hidden bg-black/95 backdrop-blur-md flex items-center justify-center p-4">
         <div class="w-full max-w-md bg-netflix-card rounded-2xl border border-white/10 p-6 sm:p-8 text-center shadow-2xl">
             <h2 class="text-2xl font-black tracking-tight mb-2">
-                X<span class="text-white">TUBEZ</span> <span class="text-xs font-semibold uppercase tracking-widest text-gray-400 align-middle">Adult Access</span>
+                X<span class="text-white">TUBEZ</span> <span class="text-xs font-semibold uppercase tracking-widest text-gray-400 align-middle">18+</span>
             </h2>
             <p class="text-sm text-gray-300 mb-6 leading-relaxed">
-                This website contains age-restricted adult content intended strictly for viewers <strong class="text-white">18 years of age or older</strong>. By entering, you confirm that you are legally an adult in your jurisdiction.
+                This website contains age-restricted adult content intended strictly for viewers <strong class="text-white">18 years of age or older</strong>.
             </p>
             <div class="flex flex-col sm:flex-row gap-3">
                 <button onclick="confirmAge(true)" class="flex-1 bg-netflix-red hover:bg-red-700 text-white font-bold py-3 px-4 rounded-xl transition shadow-lg shadow-red-600/20 text-sm">
@@ -109,293 +66,181 @@
                     Exit
                 </button>
             </div>
-            <p class="text-[11px] text-gray-500 mt-5">
-                xtubez.com • Parental controls are recommended.
-            </p>
+            <p class="text-[11px] text-gray-500 mt-5">xtubez.com • Parental controls are recommended.</p>
         </div>
     </div>
 
-    <!-- Navbar -->
-    <nav id="navbar" class="fixed top-0 w-full z-40 transition-all duration-300 nav-gradient px-4 sm:px-8 py-4">
-        <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
-            <div class="flex items-center gap-6">
-                <!-- Brand Logo -->
-                <a href="#" onclick="switchView('all'); return false;" class="flex items-center gap-2 group">
-                    <span class="text-2xl sm:text-3xl font-black tracking-tighter text-netflix-red group-hover:opacity-90 transition">X<span class="text-white">TUBEZ</span></span>
-                    <span class="inline-block px-1.5 py-0.5 rounded bg-netflix-red/20 border border-netflix-red/40 text-netflix-red text-[9px] font-black uppercase tracking-wider">18+</span>
-                </a>
-                <!-- Desktop Links (Clean Netflix Style) -->
-                <div class="hidden md:flex items-center gap-5 text-sm font-medium text-gray-300">
-                    <button onclick="switchView('all')" class="nav-link hover:text-white transition text-white font-semibold" data-tab="all">Home</button>
-                </div>
-            </div>
+    <!-- Navbar (No Ads on Homepage) -->
+    <header class="sticky top-0 z-40 bg-netflix-dark/90 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+            <a href="/" class="flex items-center gap-2 shrink-0">
+                <span class="text-2xl font-black tracking-tighter text-netflix-red">X<span class="text-white">TUBEZ</span></span>
+                <span class="px-1.5 py-0.5 rounded bg-netflix-red/20 border border-netflix-red/40 text-netflix-red text-[9px] font-black uppercase">18+</span>
+            </a>
 
-            <!-- Right Actions -->
-            <div class="flex items-center gap-3">
-                <a href="https://www.facebook.com/groups/yourgroup" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 bg-blue-600/90 hover:bg-blue-600 border border-blue-400/30 px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition shadow-lg shadow-blue-600/20">
-                    <i data-lucide="users" class="w-4 h-4"></i>
+            <div class="flex items-center gap-2 sm:gap-3">
+                <a href="https://www.facebook.com/groups/yourgroup" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition shadow-lg shadow-blue-600/20">
+                    <i data-lucide="users" class="w-3.5 h-3.5"></i>
                     <span class="hidden sm:inline">Join Facebook Group</span>
                     <span class="sm:hidden">FB Group</span>
                 </a>
-                <a href="https://t.me/yourgroup" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 bg-netflix-red hover:bg-red-700 px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition shadow-lg shadow-red-600/20">
-                    <i data-lucide="send" class="w-4 h-4"></i>
-                    <span class="hidden sm:inline">Telegram</span>
-                </a>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Hero Banner (Netflix Style - Mobile Optimized) -->
-    <header class="relative w-full h-[50vh] sm:h-[62vh] min-h-[340px] flex items-end pb-10 sm:pb-14 overflow-hidden">
-        <!-- Background Video Preview -->
-        <div class="absolute inset-0 bg-gradient-to-br from-[#2a0a0d] via-netflix-dark to-black">
-            <video id="heroVideo" class="w-full h-full object-cover opacity-55" muted loop playsinline autoplay preload="metadata" referrerpolicy="no-referrer"></video>
-            <div class="absolute inset-0 bg-gradient-to-t from-netflix-dark via-netflix-dark/45 to-transparent"></div>
-            <div class="absolute inset-0 bg-gradient-to-r from-netflix-dark via-netflix-dark/40 to-transparent"></div>
-        </div>
-
-        <!-- Hero Content -->
-        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 w-full">
-            <div class="max-w-xl">
-                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-netflix-red/20 border border-netflix-red/40 text-netflix-red text-[11px] font-bold uppercase tracking-wider mb-3">
-                    <i data-lucide="flame" class="w-3.5 h-3.5"></i> 18+ Exclusive
-                </div>
-                <h1 class="text-2xl sm:text-5xl font-black tracking-tight mb-2 leading-tight">
-                    Uncensored HD Streaming
-                </h1>
-                <p class="text-gray-300 text-xs sm:text-base mb-5 line-clamp-2">
-                    Stream high-definition clips instantly on xtubez.com with ultra-fast mobile playback.
-                </p>
-                <div class="flex items-center gap-2.5">
-                    <button id="heroPlayBtn" class="flex-1 sm:flex-none flex items-center justify-center gap-2 bg-white text-black hover:bg-gray-200 px-5 sm:px-6 py-3 rounded-lg font-bold text-sm transition shadow-lg">
-                        <i data-lucide="play" class="w-4 h-4 sm:w-5 sm:h-5 fill-black"></i> Play Now
-                    </button>
-                    <button onclick="document.getElementById('videoGrid').scrollIntoView({behavior:'smooth'})" class="flex-1 sm:flex-none flex items-center justify-center gap-2 bg-gray-500/40 hover:bg-gray-500/60 backdrop-blur-md text-white px-5 sm:px-6 py-3 rounded-lg font-semibold text-sm transition">
-                        <i data-lucide="grid" class="w-4 h-4 sm:w-5 sm:h-5"></i> Browse
-                    </button>
-                </div>
+                <button onclick="playRandomVideo()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold transition">
+                    <i data-lucide="shuffle" class="w-3.5 h-3.5"></i>
+                    <span class="hidden sm:inline">Random</span>
+                </button>
             </div>
         </div>
     </header>
 
-    <!-- Main Content -->
-    <main class="flex-1 max-w-7xl mx-auto px-3 sm:px-8 w-full -mt-3 relative z-20 pb-16">
-        
-        <!-- Category Switcher (All / Ebony / White / Asian) -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 mb-6">
-            <button onclick="switchGenre('all', this)" class="genre-pill flex items-center justify-center gap-2 py-3 px-3 rounded-xl text-xs sm:text-sm font-bold bg-netflix-red text-white shadow-lg shadow-red-600/25 border border-netflix-red transition">
-                <i data-lucide="layers" class="w-4 h-4"></i>
-                <span>All Mix</span>
+    <!-- Main Content (Homepage - Clean & Ad-Free) -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+
+        <!-- Category Tabs -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-4 mb-2">
+            <button data-tab="all" onclick="switchTab('all')" class="tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition whitespace-nowrap bg-netflix-red text-white">
+                All Mix
             </button>
-            <button onclick="switchGenre('ebony', this)" class="genre-pill flex items-center justify-center gap-2 py-3 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-white/5 hover:bg-white/15 border border-white/10 text-gray-200 transition">
-                <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
-                <span>Ebony</span>
+            <button data-tab="ebony" onclick="switchTab('ebony')" class="tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition whitespace-nowrap bg-white/10 text-gray-300 hover:bg-white/20">
+                Ebony
             </button>
-            <button onclick="switchGenre('white', this)" class="genre-pill flex items-center justify-center gap-2 py-3 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-white/5 hover:bg-white/15 border border-white/10 text-gray-200 transition">
-                <span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>
-                <span>White</span>
+            <button data-tab="white" onclick="switchTab('white')" class="tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition whitespace-nowrap bg-white/10 text-gray-300 hover:bg-white/20">
+                White
             </button>
-            <button onclick="switchGenre('asian', this)" class="genre-pill flex items-center justify-center gap-2 py-3 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-white/5 hover:bg-white/15 border border-white/10 text-gray-200 transition">
-                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-                <span>Asian</span>
+            <button data-tab="asian" onclick="switchTab('asian')" class="tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition whitespace-nowrap bg-white/10 text-gray-300 hover:bg-white/20">
+                Asian
             </button>
         </div>
 
-        <!-- Section Header -->
-        <div class="flex items-center justify-between mb-4">
-            <h2 id="sectionTitle" class="text-lg sm:text-2xl font-bold tracking-tight">Featured For You</h2>
-            <span id="videoCountBadge" class="text-[11px] sm:text-xs font-medium text-gray-400 bg-white/5 px-2.5 py-1 rounded-full border border-white/10">Loading...</span>
-        </div>
-
-        <!-- Responsive Video Grid (Tight 2-col on mobile) -->
-        <div id="videoGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2.5 sm:gap-5">
-            <!-- Cards rendered via JS -->
+        <!-- Video Grid -->
+        <div id="videoGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4">
+            <!-- Cards rendered by JS -->
         </div>
 
         <!-- Pagination -->
-        <div id="paginationArea" class="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <div class="flex items-center gap-2 bg-netflix-card p-1.5 rounded-xl border border-white/10">
-                <button id="btnPrev" class="flex items-center gap-1 px-4 py-2 rounded-lg text-sm font-semibold hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed transition">
-                    <i data-lucide="chevron-left" class="w-4 h-4"></i> Prev
-                </button>
-                <span class="px-4 text-xs sm:text-sm text-gray-400">
-                    Page <strong id="currentPageNum" class="text-white">1</strong> of <span id="totalPagesNum">1</span>
-                </span>
-                <button id="btnNext" class="flex items-center gap-1 px-4 py-2 rounded-lg text-sm font-semibold hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed transition">
-                    Next <i data-lucide="chevron-right" class="w-4 h-4"></i>
-                </button>
-            </div>
+        <div id="paginationControls" class="mt-8 flex items-center justify-center gap-3">
+            <button id="prevPageBtn" onclick="changePage(-1)" class="px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 disabled:opacity-30 disabled:cursor-not-allowed text-xs font-semibold transition">
+                Previous
+            </button>
+            <span id="pageIndicator" class="text-xs text-gray-400 font-medium">Page 1 / 1</span>
+            <button id="nextPageBtn" onclick="changePage(1)" class="px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 disabled:opacity-30 disabled:cursor-not-allowed text-xs font-semibold transition">
+                Next
+            </button>
         </div>
     </main>
 
     <!-- Footer -->
-    <footer class="border-t border-white/10 bg-netflix-darker py-8 px-4 text-center text-xs text-gray-500">
-        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-            <p>&copy; 2026 XTUBEZ (xtubez.com). All rights reserved.</p>
-            <div class="flex flex-wrap items-center justify-center gap-3">
-                <span class="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-gray-300 font-bold">18+ ONLY</span>
-                <span>•</span>
-                <span>RTA Compliant</span>
-                <span>•</span>
-                <span>USA Region Optimized</span>
-            </div>
-        </div>
+    <footer class="border-t border-white/10 py-6 mt-8 text-center text-xs text-gray-500">
+        &copy; 2026 XTUBEZ (xtubez.com) • 18+ Only • RTA Compliant
     </footer>
 
-    <!-- Netflix-Style Video Player Modal -->
-    <div id="playerModal" class="fixed inset-0 z-50 hidden bg-black/95 backdrop-blur-md flex items-center justify-center p-0 sm:p-4 md:p-8 opacity-0 transition-opacity duration-300">
-        <div class="relative w-full max-w-4xl bg-netflix-card rounded-none sm:rounded-2xl overflow-hidden border border-white/10 shadow-2xl flex flex-col max-h-screen">
-            
-            <!-- Modal Header with Easy Back to Home -->
-            <div class="flex items-center justify-between px-3 sm:px-6 py-3 bg-black/80 border-b border-white/10 gap-2">
-                <button onclick="closePlayer()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold transition shrink-0">
-                    <i data-lucide="arrow-left" class="w-4 h-4"></i>
-                    <span>Home</span>
-                </button>
-                <div class="flex items-center gap-2 overflow-hidden">
-                    <span id="playerSourceBadge" class="px-2 py-0.5 rounded bg-netflix-red text-[10px] font-bold uppercase tracking-wider shrink-0">HD</span>
-                    <h3 id="playerTitle" class="text-xs sm:text-base font-semibold truncate">Now Playing</h3>
+    <!-- Video Player Modal (With Ads) -->
+    <div id="playerModal" class="fixed inset-0 z-50 hidden bg-black/95 backdrop-blur-md flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
+        <div class="w-full max-w-4xl bg-netflix-card rounded-2xl overflow-hidden border border-white/10 shadow-2xl flex flex-col my-auto">
+
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between px-4 sm:px-6 py-3 bg-black/80 border-b border-white/10">
+                <div class="flex items-center gap-2">
+                    <span class="text-lg font-black tracking-tighter text-netflix-red">X<span class="text-white">TUBEZ</span></span>
+                    <span class="px-1.5 py-0.5 rounded bg-netflix-red/20 border border-netflix-red/40 text-netflix-red text-[9px] font-black uppercase">HD</span>
                 </div>
-                <button onclick="closePlayer()" class="p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition shrink-0" aria-label="Close">
-                    <i data-lucide="x" class="w-4 h-4 sm:w-5 sm:h-5"></i>
-                </button>
+                <div class="flex items-center gap-2">
+                    <button onclick="playRandomVideo()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold transition">
+                        <i data-lucide="shuffle" class="w-3.5 h-3.5"></i> Next
+                    </button>
+                    <button onclick="closePlayer()" class="p-1.5 rounded-lg bg-white/10 hover:bg-netflix-red text-white transition" title="Close">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
             </div>
 
-            <!-- Adsterra Banner Slot (Only shown inside Player Modal, never on Homepage) -->
-            <div id="playerAdSlot" class="w-full flex justify-center items-center bg-black py-2 min-h-[58px] border-b border-white/5 overflow-hidden"></div>
-
-            <!-- Video Container -->
+            <!-- Video Area -->
             <div class="relative w-full bg-black aspect-video flex items-center justify-center">
-                <video id="modalVideoPlayer" class="w-full h-full max-h-[70vh] object-contain" controls playsinline autoplay controlsList="nodownload" referrerpolicy="no-referrer">
+                <video id="mainVideoPlayer" class="w-full h-full max-h-[68vh] object-contain" controls playsinline controlsList="nodownload" referrerpolicy="no-referrer">
                     Your browser does not support HTML5 video.
                 </video>
-                
+
                 <!-- Loading Spinner -->
-                <div id="playerLoading" class="absolute inset-0 flex flex-col items-center justify-center bg-black/70 pointer-events-none">
+                <div id="playerLoading" class="absolute inset-0 flex flex-col items-center justify-center bg-black/75 pointer-events-none">
                     <i data-lucide="loader-2" class="w-10 h-10 text-netflix-red animate-spin mb-2"></i>
-                    <span class="text-xs text-gray-300">Connecting to CDN...</span>
+                    <span class="text-xs text-gray-300">Loading video...</span>
                 </div>
 
                 <!-- Error Overlay -->
                 <div id="playerError" class="hidden absolute inset-0 flex flex-col items-center justify-center bg-black/90 p-6 text-center">
                     <i data-lucide="video-off" class="w-12 h-12 text-gray-500 mb-3"></i>
-                    <p id="playerErrorText" class="text-sm font-medium text-gray-300 mb-4">Video is unavailable or failed to load.</p>
+                    <p class="text-sm font-medium text-gray-300 mb-4">Video is unavailable or failed to load.</p>
                     <button id="retryServerBtn" class="px-4 py-2 bg-netflix-red hover:bg-red-700 rounded-lg text-xs font-bold transition">
-                        Switch Fallback Server
+                        Switch Server
                     </button>
                 </div>
             </div>
 
-            <!-- Player Footer Actions (Social Media Share) -->
-            <div class="px-4 sm:px-6 py-4 bg-netflix-darker flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <!-- Shufflebox Ad Container (Only inside Player) -->
+            <div id="playerShuffleboxSlot" class="w-full bg-black border-t border-white/5 px-2 py-2 flex justify-center items-center min-h-[10px]"></div>
+
+            <!-- Player Footer: Social Share, Telegram & Direct Link CTA -->
+            <div class="px-4 sm:px-6 py-4 bg-netflix-dark flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-white/10">
                 <div class="flex flex-wrap items-center gap-2">
                     <span class="text-[11px] font-semibold uppercase tracking-wider text-gray-400 mr-1">Share:</span>
-                    <button onclick="shareToSocial('twitter')" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-sky-500/20 hover:text-sky-400 text-xs font-semibold transition" title="Share on X">X</button>
-                    <button onclick="shareToSocial('facebook')" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-blue-500/20 hover:text-blue-400 text-xs font-semibold transition" title="Share on Facebook">FB</button>
-                    <button onclick="shareToSocial('telegram')" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-sky-400/20 hover:text-sky-300 text-xs font-semibold transition" title="Share on Telegram">TG</button>
-                    <button onclick="shareToSocial('whatsapp')" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-emerald-500/20 hover:text-emerald-400 text-xs font-semibold transition" title="Share on WhatsApp">WA</button>
-                    <button onclick="shareToSocial('reddit')" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-orange-500/20 hover:text-orange-400 text-xs font-semibold transition" title="Share on Reddit">Reddit</button>
+                    <button onclick="shareToSocial('twitter')" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-sky-500/20 hover:text-sky-400 text-xs font-semibold transition">X</button>
+                    <button onclick="shareToSocial('facebook')" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-blue-500/20 hover:text-blue-400 text-xs font-semibold transition">FB</button>
+                    <button onclick="shareToSocial('telegram')" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-sky-400/20 hover:text-sky-300 text-xs font-semibold transition">TG</button>
+                    <button onclick="shareToSocial('whatsapp')" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-emerald-500/20 hover:text-emerald-400 text-xs font-semibold transition">WA</button>
+                    <button onclick="shareToSocial('reddit')" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-orange-500/20 hover:text-orange-400 text-xs font-semibold transition">Reddit</button>
                     <button onclick="shareToSocial('native')" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition" title="More Apps">
                         <i data-lucide="share-2" class="w-4 h-4"></i>
                     </button>
                 </div>
-                <div class="flex items-center justify-between sm:justify-end gap-3">
-                    <a href="https://t.me/yourgroup" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 px-3 py-2 bg-sky-500/20 hover:bg-sky-500/30 border border-sky-500/40 text-sky-300 rounded-lg text-xs font-bold transition shrink-0">
+                <div class="flex items-center justify-between sm:justify-end gap-2">
+                    <a href="https://t.me/Vidtubez" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 px-3 py-2 bg-sky-500/20 hover:bg-sky-500/30 border border-sky-500/40 text-sky-300 rounded-lg text-xs font-bold transition shrink-0">
                         <i data-lucide="send" class="w-3.5 h-3.5"></i> Telegram
                     </a>
-                    <a id="smartlinkCtaBtn" href="#" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 px-4 py-2 bg-netflix-red hover:bg-red-700 rounded-lg text-xs font-bold transition shrink-0">
-                        <i data-lucide="flame" class="w-3.5 h-3.5"></i> Trending X Video
+                    <a id="directLinkBtn" href="#" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 px-4 py-2 bg-netflix-red hover:bg-red-700 rounded-lg text-xs font-bold transition shrink-0">
+                        <i data-lucide="flame" class="w-3.5 h-3.5"></i> Watch More HD
                     </a>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Add Custom Video ID Modal -->
-    <div id="addVideoModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="w-full max-w-md bg-netflix-card rounded-2xl border border-white/10 p-6 shadow-2xl">
-            <div class="flex items-center justify-between mb-4">
-                <h3 class="text-lg font-bold">Add Video</h3>
-                <button onclick="closeAddVideoModal()" class="text-gray-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
-            </div>
-            <p class="text-xs text-gray-400 mb-4">
-                Enter a video ID or direct media URL to add and play instantly.
-            </p>
-            <div class="space-y-4">
-                <div>
-                    <label class="block text-xs font-semibold text-gray-300 mb-1">Video ID or Direct URL</label>
-                    <input id="customVideoInput" type="text" placeholder="Enter Video ID or URL..." class="w-full bg-black/50 border border-white/15 rounded-lg px-3 py-2.5 text-sm text-white focus:outline-none focus:border-netflix-red">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-gray-300 mb-1">Server Route</label>
-                    <select id="customVideoSource" class="w-full bg-black/50 border border-white/15 rounded-lg px-3 py-2.5 text-sm text-white focus:outline-none focus:border-netflix-red">
-                        <option value="auto">Auto Detect (Recommended)</option>
-                        <option value="videy">Server 1</option>
-                        <option value="twimg">Server 2</option>
-                        <option value="baddiehub">Server 3</option>
-                    </select>
-                </div>
-                <div class="flex justify-end gap-2 pt-2">
-                    <button onclick="closeAddVideoModal()" class="px-4 py-2 rounded-lg text-xs font-semibold bg-white/10 hover:bg-white/20 text-white transition">Cancel</button>
-                    <button onclick="submitCustomVideo()" class="px-4 py-2 rounded-lg text-xs font-bold bg-netflix-red hover:bg-red-700 text-white transition">Add &amp; Play</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Toast Notification -->
-    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-lg bg-white text-black text-xs font-bold shadow-xl opacity-0 pointer-events-none transition-opacity duration-300">
-        Link copied to clipboard!
-    </div>
-
-    <!-- Main Application Script -->
     <script>
         // ============================================================
-        // KONFIGURASI IKLAN TERPUSAT (Ubah semua iklan Anda di sini)
+        // KONFIGURASI IKLAN KHUSUS PEMUTAR VIDEO
+        // (Halaman utama tetap bersih 100% tanpa iklan)
         // ============================================================
         const AD_CONFIG = {
-            // 1. Iklan Banner 320x50 (Khusus di dalam Pemutar Video)
-            banner: {
+            popup: {
                 enabled: true,
-                key: 'bfa74769ae5255e7624f87db04c83124',
-                scriptUrl: 'https://doledishinflict.com/bfa74769ae5255e7624f87db04c83124/invoke.js',
-                width: 320,
-                height: 50
+                scriptUrl: '//tp.dammedacetals.com/rjMJTIG3QweQK6LP6/167439'
             },
-            // 2. Iklan Popunder (Dimuat sekali saat pemutar video dibuka)
-            popunder: {
-                enabled: true, // Ubah ke true jika ingin mengaktifkan Popunder
-                zone: '11164153',
-                scriptUrl: 'https://al5sm.com/tag.min.js'
-            },
-            // 3. Iklan Smartlink (Tombol CTA "Trending X Video" di pemutar)
-            smartlink: {
+            shufflebox: {
                 enabled: true,
-                url: 'https://brillianceradiant.com/es8hr2ztp?key=bc9c60bed73ac8339a7e8082cfaa1519',
-                label: 'Trending X Video'
+                scriptUrl: '//bb.skiwearexplant.com/syzettvy9n6riRV/167440'
+            },
+            directLink: {
+                enabled: true,
+                url: 'https://pk.octodekipper.com/iL1sa8ZF8Pgw2/167441',
+                label: 'Watch More HD'
             }
         };
 
-        // Built-in backup catalog so the site is never blank if videos.json fails to load
-        let mixedCatalog = [
-            "4OOItAN71", "IifxGCk71", "xeoBQplg1", "AgruqdXM1", "iUPd2KLH1",
-            "iiuBMlFN1", "D1fgtkD51", "b34pSuGu1", "c96YltwF1", "GEouLnku1",
-            "bCPCAVcN1", "oMO0L9hx1", "Upr3ptuN1", "5MDr5xag1", "3BrQeCMa1",
-            "5bHdmjdq1", "dLCkQRTl1", "03kuzX7r1", "VkpzQwuZ1", "HVaUKEsX1",
-            "Py2EqlAj1", "lTMEK2sd1", "BzJNbsh91", "Pqj0L0tx1", "DfsBfEil1",
-            "mQrzPtQJ1", "ZKdEAdnw1", "0hDUkDu51", "9JfZeott1", "AJvHbY6v1",
-            "lwO4Kzp71", "R9M7tZRL1", "Z92ek06x1", "XcZWLmxv1", "9RE9OSmV1",
-            "GJpENY8U1", "HOY5Yvzy1", "76uejSHd1", "TfEjL4Da1", "gMMvXYF01"
-        ];
-        let videoData = { mixed: [], ebony: [], white: [], asian: [] };
+        let videoData = {
+            ebony: [],
+            white: [],
+            asian: [],
+            twimg: [],
+            baddiehub: []
+        };
+        let mixedCatalog = [];
         let currentTab = 'all';
-        let currentGenre = 'all';
         let currentPage = 1;
-        const itemsPerPage = 12;
+        const itemsPerPage = 20;
         let currentPlayingItem = null;
         let fallbackIndex = 0;
+        let popupInjected = false;
+        let shuffleboxInjected = false;
+        let lazyObserver = null;
 
-        // Fisher-Yates shuffle helper to mix video IDs
         function shuffleArray(arr) {
             const copy = [...arr];
             for (let i = copy.length - 1; i > 0; i--) {
@@ -404,99 +249,26 @@
             }
             return copy;
         }
-        videoData.mixed = shuffleArray(mixedCatalog);
 
-        // 18+ Age Gate handler
         function confirmAge(isAdult) {
             if (isAdult) {
                 localStorage.setItem('xtubez_age_verified', '1');
                 document.getElementById('ageGateModal').classList.add('hidden');
-                document.body.style.overflow = '';
+                const player = document.getElementById('mainVideoPlayer');
+                if (player && player.src && !document.getElementById('playerModal').classList.contains('hidden')) {
+                    player.play().catch(() => {});
+                }
             } else {
                 window.location.href = 'https://www.google.com';
             }
         }
 
-        // Return the active video list based on selected category tab
-        function getActiveList() {
-            if (currentGenre === 'ebony') return videoData.ebony || [];
-            if (currentGenre === 'white') return videoData.white || [];
-            if (currentGenre === 'asian') return videoData.asian || [];
-            return videoData.mixed || [];
-        }
-
-        // Inject Adsterra Banner, Popunder & Smartlink strictly inside the player modal
-        let popunderInjected = false;
-        function loadPlayerAds() {
-            // 1. Banner 320x50
-            const adSlot = document.getElementById('playerAdSlot');
-            if (adSlot) {
-                adSlot.innerHTML = '';
-                if (AD_CONFIG.banner.enabled) {
-                    adSlot.classList.remove('hidden');
-                    const iframe = document.createElement('iframe');
-                    iframe.style.width = AD_CONFIG.banner.width + 'px';
-                    iframe.style.height = AD_CONFIG.banner.height + 'px';
-                    iframe.style.border = '0';
-                    iframe.scrolling = 'no';
-                    iframe.title = 'Advertisement';
-                    iframe.srcdoc = `<!DOCTYPE html><html><body style="margin:0;padding:0;background:#000;display:flex;justify-content:center;align-items:center;">
-                        <script type="text/javascript">
-                            atOptions = {
-                                'key' : '${AD_CONFIG.banner.key}',
-                                'format' : 'iframe',
-                                'height' : ${AD_CONFIG.banner.height},
-                                'width' : ${AD_CONFIG.banner.width},
-                                'params' : {}
-                            };
-                        <\/script>
-                        <script type="text/javascript" src="${AD_CONFIG.banner.scriptUrl}"><\/script>
-                    </body></html>`;
-                    adSlot.appendChild(iframe);
-                } else {
-                    adSlot.classList.add('hidden');
-                }
-            }
-
-            // 2. Popunder (disuntikkan sekali saja per sesi saat pemutar dibuka)
-            if (AD_CONFIG.popunder.enabled && !popunderInjected && AD_CONFIG.popunder.scriptUrl.startsWith('http')) {
-                const s = document.createElement('script');
-                s.type = 'text/javascript';
-                s.src = AD_CONFIG.popunder.scriptUrl;
-                s.async = true;
-                document.body.appendChild(s);
-                popunderInjected = true;
-            }
-
-            // 3. Smartlink CTA Button
-            const smartBtn = document.getElementById('smartlinkCtaBtn');
-            if (smartBtn) {
-                if (AD_CONFIG.smartlink.enabled && AD_CONFIG.smartlink.url) {
-                    smartBtn.href = AD_CONFIG.smartlink.url;
-                    smartBtn.classList.remove('hidden');
-                    smartBtn.innerHTML = `<i data-lucide="flame" class="w-3.5 h-3.5"></i> ${AD_CONFIG.smartlink.label}`;
-                    lucide.createIcons();
-                } else {
-                    smartBtn.classList.add('hidden');
-                }
-            }
-        }
-
-        // Resolve video IDs or URLs into playable server routes
-        function resolveVideoSources(rawId, forcedSource = 'auto') {
+        function resolveVideoSources(rawId) {
             const val = String(rawId || '').trim();
             if (!val) return { urls: [] };
+            if (/^https?:\/\//i.test(val)) return { urls: [val] };
 
-            // 1. Jika langsung berupa URL penuh (https://...)
-            if (/^https?:\/\//i.test(val)) {
-                return { urls: [val] };
-            }
-
-            // 2. Dukungan format prefix untuk mempermudah pemisahan sumber di videos.json:
-            //    - "v:KODE_ID"  -> Videy
-            //    - "t:PATH_ID"  -> Twitter/X (twimg)
-            //    - "b:PATH_ID"  -> Baddiehub
-            let detectedSource = forcedSource;
+            let detectedSource = 'auto';
             let cleanId = val;
             if (val.startsWith('v:')) { detectedSource = 'videy'; cleanId = val.slice(2).trim(); }
             else if (val.startsWith('t:')) { detectedSource = 'twimg'; cleanId = val.slice(2).trim(); }
@@ -512,36 +284,79 @@
             if (detectedSource === 'twimg') return { urls: [twimgUrl, videyPrimary, videyFallback] };
             if (detectedSource === 'baddiehub') return { urls: [baddiehubUrl, videyPrimary, videyFallback] };
 
-            // Auto-detect / default fallback chain
             return { urls: [videyPrimary, videyFallback, baddiehubUrl, twimgUrl] };
         }
 
-        // Switch view (unified clean Netflix home)
-        function switchView(tab) {
+        // Hanya dipanggil saat pemutar video dibuka!
+        function loadPlayerAds() {
+            // 1. Pop Up
+            if (AD_CONFIG.popup.enabled && !popupInjected && AD_CONFIG.popup.scriptUrl) {
+                const s = document.createElement('script');
+                s.setAttribute('data-cfasync', 'false');
+                s.async = true;
+                s.type = 'text/javascript';
+                s.src = AD_CONFIG.popup.scriptUrl;
+                document.body.appendChild(s);
+                popupInjected = true;
+            }
+
+            // 2. Shufflebox
+            if (AD_CONFIG.shufflebox.enabled && !shuffleboxInjected && AD_CONFIG.shufflebox.scriptUrl) {
+                const slot = document.getElementById('playerShuffleboxSlot');
+                if (slot) {
+                    const s = document.createElement('script');
+                    s.setAttribute('data-cfasync', 'false');
+                    s.async = true;
+                    s.type = 'text/javascript';
+                    s.src = AD_CONFIG.shufflebox.scriptUrl;
+                    slot.appendChild(s);
+                    shuffleboxInjected = true;
+                }
+            }
+
+            // 3. Direct Link
+            const dlBtn = document.getElementById('directLinkBtn');
+            if (dlBtn) {
+                if (AD_CONFIG.directLink.enabled && AD_CONFIG.directLink.url) {
+                    dlBtn.href = AD_CONFIG.directLink.url;
+                    dlBtn.innerHTML = `<i data-lucide="flame" class="w-3.5 h-3.5"></i> ${AD_CONFIG.directLink.label}`;
+                    dlBtn.classList.remove('hidden');
+                    lucide.createIcons();
+                } else {
+                    dlBtn.classList.add('hidden');
+                }
+            }
+        }
+
+        function getActiveList() {
+            if (currentTab === 'ebony') return videoData.ebony;
+            if (currentTab === 'white') return videoData.white;
+            if (currentTab === 'asian') return videoData.asian;
+            return mixedCatalog;
+        }
+
+        function switchTab(tab) {
             currentTab = tab;
             currentPage = 1;
-            const sectionTitle = document.getElementById('sectionTitle');
-            if (sectionTitle) sectionTitle.textContent = 'Featured For You';
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                if (btn.dataset.tab === tab) {
+                    btn.className = 'tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition whitespace-nowrap bg-netflix-red text-white';
+                } else {
+                    btn.className = 'tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition whitespace-nowrap bg-white/10 text-gray-300 hover:bg-white/20';
+                }
+            });
             renderGrid();
         }
 
-        function switchGenre(genre, btnEl) {
-            currentGenre = genre;
-            currentPage = 1;
-            document.querySelectorAll('.genre-pill').forEach(p => {
-                p.className = 'genre-pill flex items-center justify-center gap-2 py-3 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-white/5 hover:bg-white/15 border border-white/10 text-gray-200 transition';
-            });
-            if (btnEl) {
-                btnEl.className = 'genre-pill flex items-center justify-center gap-2 py-3 px-3 rounded-xl text-xs sm:text-sm font-bold bg-netflix-red text-white shadow-lg shadow-red-600/25 border border-netflix-red transition';
+        function changePage(delta) {
+            const list = getActiveList();
+            const totalPages = Math.max(1, Math.ceil(list.length / itemsPerPage));
+            const next = currentPage + delta;
+            if (next >= 1 && next <= totalPages) {
+                currentPage = next;
+                renderGrid();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
             }
-            const sectionTitle = document.getElementById('sectionTitle');
-            if (sectionTitle) {
-                if (genre === 'ebony') sectionTitle.textContent = 'Ebony Collection';
-                else if (genre === 'white') sectionTitle.textContent = 'White Collection';
-                else if (genre === 'asian') sectionTitle.textContent = 'Asian Collection';
-                else sectionTitle.textContent = 'All Videos (Ebony, White & Asian)';
-            }
-            renderGrid();
         }
 
         function renderGrid() {
@@ -553,159 +368,126 @@
             const start = (currentPage - 1) * itemsPerPage;
             const pageItems = list.slice(start, start + itemsPerPage);
 
-            document.getElementById('videoCountBadge').textContent = `${list.length} Videos`;
-            document.getElementById('currentPageNum').textContent = currentPage;
-            document.getElementById('totalPagesNum').textContent = totalPages;
-            document.getElementById('btnPrev').disabled = currentPage === 1;
-            document.getElementById('btnNext').disabled = currentPage === totalPages;
+            document.getElementById('pageIndicator').textContent = `Page ${currentPage} / ${totalPages}`;
+            document.getElementById('prevPageBtn').disabled = currentPage <= 1;
+            document.getElementById('nextPageBtn').disabled = currentPage >= totalPages;
 
+            if (lazyObserver) lazyObserver.disconnect();
             grid.innerHTML = '';
 
-            // Lazy-load static frame thumbnails only when cards enter viewport
-            const observer = new IntersectionObserver((entries, obs) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        const vid = entry.target;
-                        if (vid.dataset.src) {
-                            vid.src = vid.dataset.src;
-                            vid.load();
-                        }
-                        obs.unobserve(vid);
-                    }
-                });
-            }, { rootMargin: '80px' });
+            if (!pageItems.length) {
+                grid.innerHTML = `<div class="col-span-full text-center py-12 text-gray-500 text-sm">No videos found in this category.</div>`;
+                return;
+            }
 
             pageItems.forEach((rawId, idx) => {
                 const resolved = resolveVideoSources(rawId);
-                const thumbUrl = resolved.urls[0] + '#t=0.5';
-                const isEbony = videoData.ebony.includes(rawId);
-                const isAsian = videoData.asian.includes(rawId);
-                const accentClass = isEbony
-                    ? 'from-amber-900/40 via-zinc-900 to-black'
-                    : isAsian
-                        ? 'from-emerald-900/40 via-zinc-900 to-black'
-                        : 'from-sky-900/40 via-zinc-900 to-black';
+                const thumbUrl = resolved.urls[0] ? `${resolved.urls[0]}#t=0.5` : '';
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.className = 'group relative aspect-[9/14] sm:aspect-[3/4] rounded-xl overflow-hidden bg-netflix-card border border-white/10 hover:border-netflix-red/60 transition shadow-lg text-left focus:outline-none';
+                card.onclick = () => playVideo(rawId, true);
 
-                const card = document.createElement('div');
-                card.dataset.rawId = rawId;
-                card.className = 'video-card relative bg-netflix-card rounded-xl overflow-hidden cursor-pointer border border-white/5 aspect-[9/16] group';
                 card.innerHTML = `
-                    <div class="absolute inset-0 bg-gradient-to-br ${accentClass} flex items-center justify-center skeleton">
-                        <i data-lucide="play" class="w-8 h-8 text-white/30"></i>
-                    </div>
                     <video
                         data-src="${thumbUrl}"
-                        class="w-full h-full object-cover opacity-0 transition-opacity duration-300 relative z-10 pointer-events-none"
-                        muted playsinline preload="none" referrerpolicy="no-referrer">
-                    </video>
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/20 z-20 pointer-events-none"></div>
-                    <div class="absolute inset-0 flex items-center justify-center z-20 pointer-events-none opacity-80 group-hover:opacity-100 transition-opacity">
-                        <div class="w-11 h-11 rounded-full bg-black/50 group-hover:bg-netflix-red/90 border border-white/25 flex items-center justify-center shadow-lg transition-colors">
-                            <i data-lucide="play" class="w-4 h-4 text-white fill-white ml-0.5"></i>
+                        preload="none"
+                        muted
+                        playsinline
+                        class="lazy-thumb w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                    ></video>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/20 flex items-center justify-center">
+                        <div class="w-11 h-11 rounded-full bg-netflix-red/90 group-hover:bg-netflix-red flex items-center justify-center shadow-lg transition transform group-hover:scale-110">
+                            <i data-lucide="play" class="w-5 h-5 text-white fill-white ml-0.5"></i>
                         </div>
                     </div>
-                    <span class="absolute top-2.5 left-2.5 z-30 px-2 py-0.5 rounded bg-netflix-red/90 backdrop-blur-sm text-[10px] font-bold tracking-wide text-white">
-                        18+ HD
-                    </span>
-                    <div class="absolute bottom-2.5 left-2.5 right-2.5 z-30 flex items-center justify-between text-[11px] font-medium text-gray-300">
-                        <span class="truncate">Clip #${start + idx + 1}</span>
-                        <span class="text-netflix-red font-bold">HD</span>
-                    </div>
+                    <span class="absolute top-2 left-2 px-1.5 py-0.5 rounded bg-black/70 text-[10px] font-bold text-white/90">HD</span>
                 `;
-
-                const vidEl = card.querySelector('video');
-                const skel = card.querySelector('.skeleton');
-                observer.observe(vidEl);
-
-                vidEl.addEventListener('loadeddata', () => {
-                    vidEl.classList.remove('opacity-0');
-                    if (skel) skel.style.display = 'none';
-                });
-
-                card.addEventListener('click', () => openPlayer(rawId));
                 grid.appendChild(card);
             });
 
             lucide.createIcons();
+
+            if ('IntersectionObserver' in window) {
+                lazyObserver = new IntersectionObserver((entries, obs) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const vid = entry.target;
+                            if (vid.dataset.src && !vid.src) {
+                                vid.src = vid.dataset.src;
+                                vid.preload = 'metadata';
+                            }
+                            obs.unobserve(vid);
+                        }
+                    });
+                }, { rootMargin: '150px' });
+
+                grid.querySelectorAll('.lazy-thumb').forEach(v => lazyObserver.observe(v));
+            }
         }
 
-        // Player Modal Logic
-        function openPlayer(rawId, forcedSource = 'auto') {
+        function playVideo(rawId, updateUrl = true) {
             const modal = document.getElementById('playerModal');
-            const player = document.getElementById('modalVideoPlayer');
+            const player = document.getElementById('mainVideoPlayer');
             const loading = document.getElementById('playerLoading');
             const errorBox = document.getElementById('playerError');
+            const resolved = resolveVideoSources(rawId);
 
-            const resolved = resolveVideoSources(rawId, forcedSource);
+            if (!resolved.urls.length) return;
+
             currentPlayingItem = { rawId, resolved };
             fallbackIndex = 0;
 
-            document.getElementById('playerSourceBadge').textContent = 'HD';
-            document.getElementById('playerTitle').textContent = 'XTUBEZ • Now Playing';
-
-            // Update browser URL cleanly to https://xtubez.com/idvideo
-            const cleanId = String(rawId).replace(/^\/+|\/+$/g, '');
-            const targetPath = '/' + encodeURIComponent(cleanId);
-            if (window.location.pathname !== targetPath) {
-                try {
-                    window.history.pushState({ videoId: rawId }, '', targetPath);
-                } catch (e) {}
+            if (updateUrl) {
+                const cleanPath = '/' + encodeURIComponent(String(rawId).replace(/^\/+|\/+$/g, ''));
+                try { window.history.pushState({ videoId: rawId }, '', cleanPath); } catch (e) {}
             }
 
-            // Trigger Adsterra ads exclusively inside the player view
-            loadPlayerAds();
-
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
             errorBox.classList.add('hidden');
             loading.classList.remove('hidden');
 
+            // Muat iklan hanya saat pemutar dibuka
+            loadPlayerAds();
+
             player.src = resolved.urls[0];
             player.load();
-            const isVerified = localStorage.getItem('xtubez_age_verified') === '1';
-            if (isVerified) {
+
+            if (localStorage.getItem('xtubez_age_verified') === '1') {
                 player.play().catch(() => {});
             } else {
                 document.getElementById('ageGateModal').classList.remove('hidden');
             }
-
-            modal.classList.remove('hidden');
-            setTimeout(() => modal.classList.remove('opacity-0'), 10);
-            document.body.style.overflow = 'hidden';
         }
 
-        function closePlayer(skipHistory = false) {
+        function closePlayer() {
             const modal = document.getElementById('playerModal');
-            const player = document.getElementById('modalVideoPlayer');
-            const adSlot = document.getElementById('playerAdSlot');
+            const player = document.getElementById('mainVideoPlayer');
             player.pause();
             player.removeAttribute('src');
             player.load();
-            if (adSlot) adSlot.innerHTML = '';
-
-            if (!skipHistory && window.location.pathname !== '/' && window.location.pathname !== '/index.html') {
-                try {
-                    window.history.pushState({}, '', '/');
-                } catch (e) {}
-            }
-
-            modal.classList.add('opacity-0');
-            setTimeout(() => {
-                modal.classList.add('hidden');
-                document.body.style.overflow = '';
-            }, 300);
+            modal.classList.add('hidden');
+            document.body.style.overflow = '';
+            try { window.history.pushState({}, '', '/'); } catch (e) {}
         }
 
-        // Direct Social Media Share (replaces Copy Link)
+        function playRandomVideo() {
+            const list = getActiveList();
+            if (!list.length) return;
+            const pick = list[Math.floor(Math.random() * list.length)];
+            playVideo(pick, true);
+        }
+
         function shareToSocial(platform) {
             if (!currentPlayingItem) return;
-            const cleanId = encodeURIComponent(currentPlayingItem.rawId);
-            const shareUrl = `https://xtubez.com/${cleanId}`;
+            const shareUrl = `https://xtubez.com/${encodeURIComponent(currentPlayingItem.rawId)}`;
             const text = 'Watch this HD clip on XTUBEZ:';
 
             if (platform === 'native' && navigator.share) {
                 navigator.share({ title: 'XTUBEZ', text, url: shareUrl }).catch(() => {});
                 return;
             }
-
             const urls = {
                 twitter: `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(shareUrl)}`,
                 facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`,
@@ -713,70 +495,17 @@
                 whatsapp: `https://api.whatsapp.com/send?text=${encodeURIComponent(text + ' ' + shareUrl)}`,
                 reddit: `https://www.reddit.com/submit?url=${encodeURIComponent(shareUrl)}&title=${encodeURIComponent(text)}`
             };
-
-            if (urls[platform]) {
-                window.open(urls[platform], '_blank', 'noopener,noreferrer');
-            }
+            if (urls[platform]) window.open(urls[platform], '_blank', 'noopener,noreferrer');
         }
 
-        function openAddVideoModal() {
-            document.getElementById('addVideoModal').classList.remove('hidden');
-        }
-        function closeAddVideoModal() {
-            document.getElementById('addVideoModal').classList.add('hidden');
-            document.getElementById('customVideoInput').value = '';
-        }
-        function submitCustomVideo() {
-            const val = document.getElementById('customVideoInput').value.trim();
-            const srcType = document.getElementById('customVideoSource').value;
-            if (!val) return;
-            videoData.mixed.unshift(val);
-            closeAddVideoModal();
-            renderGrid();
-            openPlayer(val, srcType);
-        }
-
-        // Event Listeners
         document.addEventListener('DOMContentLoaded', () => {
             lucide.createIcons();
 
-            // Show 18+ Age Gate if not yet verified
             if (localStorage.getItem('xtubez_age_verified') !== '1') {
                 document.getElementById('ageGateModal').classList.remove('hidden');
-                document.body.style.overflow = 'hidden';
             }
 
-            // Navbar scroll effect
-            window.addEventListener('scroll', () => {
-                const nav = document.getElementById('navbar');
-                if (window.scrollY > 40) {
-                    nav.classList.remove('nav-gradient');
-                    nav.classList.add('nav-solid');
-                } else {
-                    nav.classList.add('nav-gradient');
-                    nav.classList.remove('nav-solid');
-                }
-            });
-
-            // Pagination
-            document.getElementById('btnPrev').addEventListener('click', () => {
-                if (currentPage > 1) {
-                    currentPage--;
-                    renderGrid();
-                    window.scrollTo({ top: 300, behavior: 'smooth' });
-                }
-            });
-            document.getElementById('btnNext').addEventListener('click', () => {
-                const total = Math.ceil(getActiveList().length / itemsPerPage);
-                if (currentPage < total) {
-                    currentPage++;
-                    renderGrid();
-                    window.scrollTo({ top: 300, behavior: 'smooth' });
-                }
-            });
-
-            // Player events
-            const player = document.getElementById('modalVideoPlayer');
+            const player = document.getElementById('mainVideoPlayer');
             const loading = document.getElementById('playerLoading');
             const errorBox = document.getElementById('playerError');
 
@@ -805,73 +534,44 @@
                 player.play().catch(() => {});
             });
 
-            // Load external videos.json from hosting (supports ebony, white & asian split)
+            const params = new URLSearchParams(window.location.search);
+            const vidParam = params.get('v');
+            const pathSlug = window.location.pathname.replace(/^\/+|\/+$/g, '');
+            const initialId = vidParam || (pathSlug && !pathSlug.endsWith('.html') && pathSlug !== 'index' ? decodeURIComponent(pathSlug) : '');
+
             fetch('./videos.json?v=' + Date.now())
-                .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+                .then(r => r.json())
                 .then(data => {
-                    const ebonyList = Array.isArray(data.ebony) ? data.ebony : (Array.isArray(data.black) ? data.black : []);
-                    const whiteList = Array.isArray(data.white) ? data.white : [];
-                    const asianList = Array.isArray(data.asian) ? data.asian : [];
-                    const otherItems = [
-                        ...(Array.isArray(data.videos) ? data.videos : []),
-                        ...(Array.isArray(data.videy) ? data.videy.map(id => String(id).startsWith('v:') ? id : 'v:' + id) : []),
-                        ...(Array.isArray(data.twimg) ? data.twimg.filter(id => !String(id).includes('CONTOH_')).map(id => String(id).startsWith('t:') ? id : 't:' + id) : []),
-                        ...(Array.isArray(data.baddiehub) ? data.baddiehub.filter(id => !String(id).includes('CONTOH_')).map(id => String(id).startsWith('b:') ? id : 'b:' + id) : [])
-                    ];
+                    videoData.ebony = Array.isArray(data.ebony) ? data.ebony : [];
+                    videoData.white = Array.isArray(data.white) ? data.white : [];
+                    videoData.asian = Array.isArray(data.asian) ? data.asian : [];
+                    videoData.twimg = Array.isArray(data.twimg) ? data.twimg.map(id => String(id).startsWith('t:') ? id : 't:' + id) : [];
+                    videoData.baddiehub = Array.isArray(data.baddiehub) ? data.baddiehub.map(id => String(id).startsWith('b:') ? id : 'b:' + id) : [];
 
-                    videoData.ebony = shuffleArray(Array.from(new Set(ebonyList)));
-                    videoData.white = shuffleArray(Array.from(new Set(whiteList)));
-                    videoData.asian = shuffleArray(Array.from(new Set(asianList)));
-
-                    const combined = [...ebonyList, ...whiteList, ...asianList, ...otherItems];
-                    if (combined.length > 0) {
-                        videoData.mixed = shuffleArray(Array.from(new Set(combined)));
-                    }
+                    mixedCatalog = shuffleArray(Array.from(new Set([
+                        ...videoData.ebony,
+                        ...videoData.white,
+                        ...videoData.asian,
+                        ...videoData.twimg,
+                        ...videoData.baddiehub
+                    ])));
+                    renderGrid();
                 })
-                .catch(err => {
-                    console.warn('videos.json tidak terbaca, menggunakan backup internal:', err);
+                .catch(() => {
+                    renderGrid();
                 })
                 .finally(() => {
-                    const featured = videoData.mixed[0];
-                    if (featured) {
-                        const heroRes = resolveVideoSources(featured);
-                        const heroVid = document.getElementById('heroVideo');
-                        if (heroVid && heroRes.urls[0]) {
-                            heroVid.src = heroRes.urls[0] + '#t=1';
-                            heroVid.load();
-                            heroVid.play().catch(() => {});
-                        }
-                        document.getElementById('heroPlayBtn').onclick = () => openPlayer(featured);
-                    }
-                    renderGrid();
-
-                    // Auto-open if ?v= parameter OR clean path /idvideo is present
-                    const params = new URLSearchParams(window.location.search);
-                    const vidParam = params.get('v');
-                    const pathSlug = window.location.pathname.replace(/^\/+|\/+$/g, '');
-                    if (vidParam) {
-                        openPlayer(vidParam);
-                    } else if (pathSlug && !pathSlug.endsWith('.html') && pathSlug !== 'index') {
-                        openPlayer(decodeURIComponent(pathSlug));
+                    if (initialId) {
+                        playVideo(initialId, false);
                     }
                 });
-
-            // Handle browser Back/Forward button for clean URLs
-            window.addEventListener('popstate', () => {
-                const slug = window.location.pathname.replace(/^\/+|\/+$/g, '');
-                if (slug && !slug.endsWith('.html') && slug !== 'index') {
-                    openPlayer(decodeURIComponent(slug));
-                } else {
-                    closePlayer(true);
-                }
-            });
         });
     </script>
 
     <!-- HISTATS -->
     <script type="text/javascript">
         var _Hasync = _Hasync || [];
-        _Hasync.push(['Histats.start', '1,4879497,4,0,0,0,00010000']);
+        _Hasync.push(['Histats.start', '1,4889367,4,0,0,0,00010000']);
         _Hasync.push(['Histats.fasi', '1']);
         _Hasync.push(['Histats.track_hits', '']);
         (function() {
