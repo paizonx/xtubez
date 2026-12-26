@@ -210,15 +210,15 @@
         // ============================================================
         const AD_CONFIG = {
             popup: {
-                enabled: false,
+                enabled: true,
                 scriptUrl: '//tp.dammedacetals.com/rjMJTIG3QweQK6LP6/167439'
             },
             shufflebox: {
-                enabled: false,
+                enabled: true,
                 scriptUrl: '//bb.skiwearexplant.com/syzettvy9n6riRV/167440'
             },
             directLink: {
-                enabled: false,
+                enabled: true,
                 url: 'https://pk.octodekipper.com/iL1sa8ZF8Pgw2/167441',
                 label: 'Watch More HD'
             }
@@ -472,6 +472,9 @@
             modal.classList.add('hidden');
             document.body.style.overflow = '';
             try { window.history.pushState({}, '', '/'); } catch (e) {}
+            if (!document.getElementById('videoGrid').children.length) {
+                renderGrid();
+            }
         }
 
         function playRandomVideo() {
@@ -541,7 +544,13 @@
             const pathSlug = window.location.pathname.replace(/^\/+|\/+$/g, '');
             const initialId = vidParam || (pathSlug && !pathSlug.endsWith('.html') && pathSlug !== 'index' ? decodeURIComponent(pathSlug) : '');
 
-            fetch('./videos.json?v=' + Date.now())
+            // Jika URL berisi ID video, langsung putar seketika (0 ms delay)
+            if (initialId) {
+                playVideo(initialId, false);
+            }
+
+            // Ambil videos.json menggunakan cache browser (tanpa Date.now)
+            fetch('./videos.json')
                 .then(r => r.json())
                 .then(data => {
                     videoData.ebony = Array.isArray(data.ebony) ? data.ebony : [];
@@ -557,14 +566,15 @@
                         ...videoData.twimg,
                         ...videoData.baddiehub
                     ])));
-                    renderGrid();
+
+                    // Jangan render thumbnail selama pemutar video sedang terbuka
+                    if (!initialId || document.getElementById('playerModal').classList.contains('hidden')) {
+                        renderGrid();
+                    }
                 })
                 .catch(() => {
-                    renderGrid();
-                })
-                .finally(() => {
-                    if (initialId) {
-                        playVideo(initialId, false);
+                    if (!initialId || document.getElementById('playerModal').classList.contains('hidden')) {
+                        renderGrid();
                     }
                 });
         });
